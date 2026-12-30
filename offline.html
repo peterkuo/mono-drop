@@ -5,102 +5,411 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="author" content="TaiOne">
   <meta name="theme-color" content="#f5f3ec">
-  <meta name="description" content="mono-drop — a simple offline counter for phones, tablets and desktops.">
+  <meta name="description" content="Mono Drop — a minimalist 8×16 original polyomino line-clearing game with Hold, Zen, Arcade, and Daily modes.">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="mono-drop">
-  <meta property="og:description" content="mono-drop — a simple offline counter for phones, tablets and desktops.">
-  <title>mono-drop</title>
+  <meta property="og:title" content="Mono Drop">
+  <meta property="og:description" content="Stack 1-to-5-cell original geometric polyominoes, clear full rows, and chase All Clear bonuses. Offline-ready.">
+  <title>Mono Drop</title>
   <meta name="robots" content="noindex">
   <style>
-:root { --bg:#f5f3ec; --surface:#fffef9; --ink:#2c382f; --accent:#345747; --line:#e5e5dc; --radius:12px; --tap-min:44px; font: 100%/1.5 system-ui,sans-serif; background:var(--bg); color:var(--ink) }
-* { box-sizing:border-box }
+:root {
+  --bg: #f5f3ec;
+  --surface: #fffef9;
+  --ink: #232a25;
+  --soft: #5c665f;
+  --accent: #2f5a47;
+  --accent-ink: #f8f7f2;
+  --line: #dfddd3;
+  --btn: #e8e6dc;
+  --board-frame: #1c2023;
+  --radius: 12px;
+  --top-gap: 40px;
+  font: 100%/1.45 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+}
+
+body[data-theme="lcd"] {
+  --bg: #d9dfc9;
+  --surface: #e6ebd7;
+  --ink: #1e271b;
+  --soft: #43503d;
+  --accent: #222e1f;
+  --accent-ink: #d9dfc9;
+  --line: #b4bfa0;
+  --btn: #c8d1b5;
+  --board-frame: #9aa880;
+}
+
+* { box-sizing: border-box; }
 [hidden] { display: none !important; }
-/* Keep the backdrop full-bleed and the header below the upper blur. */
-:root { --top-gap: 40px }
-@supports (height: 1svh) {
-  :root { --top-gap: clamp(40px,6svh,72px) }
-}
-@media (max-width: 600px) {
-  :root { --top-gap: 12px }
-}
-@media (max-height: 500px) {
-  :root { --top-gap: 28px }
-}
-body { margin:0; padding:calc(env(safe-area-inset-top,0px) + var(--top-gap)) max(14px,env(safe-area-inset-right)) max(12px,env(safe-area-inset-bottom)) max(14px,env(safe-area-inset-left)); min-height:100vh; min-height:100dvh; display:grid; justify-items:center }
-main { width:min(100%,44rem); min-width:0; display:grid; grid-template-rows:auto 1fr auto auto; gap:clamp(10px,2vh,24px) }
-header,form,section { display:flex; gap:10px; align-items:center; justify-content:space-between }
-strong { overflow-wrap:anywhere }
-header small { margin-inline-end:auto; user-select:text; -webkit-user-select:text; pointer-events:auto; white-space:nowrap }
-button,select,#offline { min-width:44px; min-height:46px; font:inherit; border:0; border-radius:12px; background:#e5e5dc; color:inherit; padding:8px; cursor:pointer; touch-action:manipulation }
-select { max-width:35%; font-size:1rem }
-#language { min-width:min(7.4rem,100%); max-width:100%; white-space:nowrap }
-.lang-row { display:flex; align-items:center; justify-content:space-between; gap:10px; margin-top:.75rem }
-.lang-row label { font-weight:600; flex:0 0 auto }
-.lang-row #language { flex:1 1 auto; min-width:min(7.4rem,100%); max-width:100% }
-button:active { filter:brightness(.88) }
-:focus-visible { outline:3px solid #246454; outline-offset:2px }
-output { place-self:center; font:500 clamp(2rem,14vmin,7rem)/1.2 system-ui; font-variant-numeric:tabular-nums; overflow-wrap:anywhere; max-width:100% }
-section button { flex:1; font-size:2.5rem; min-height:clamp(64px,17vh,160px) }
-#add { background:#345747; color:white }
-dialog { color:inherit; width:min(92vw,28rem); max-height:86dvh; overflow:auto; border:0; border-radius:18px; background:#fffef9; padding:20px }
-dialog::backdrop { background:#262d294d }
-h2 { margin:0 }
-h3 { margin-bottom:.25rem }
-p { margin-top:.25rem }
-#share { display:block; width:100%; margin-top:.75rem; background:var(--line,#e5e5dc); overflow-wrap:anywhere }
-#offline { display:block; margin-top:1rem; text-align:center }
-footer { border-top:1px solid #d3d3c9; margin-top:1.5rem; padding-top:1rem; font-size:.92rem }
-.footer-links { display:flex; flex-direction:column; align-items:flex-start; gap:.25rem }
-.footer-links a { min-height:44px; display:inline-flex; align-items:center }
-footer a,summary { color:#345747; cursor:pointer }
-pre { white-space:pre-wrap; overflow-wrap:anywhere }
+@supports (height: 1svh) { :root { --top-gap: clamp(20px, 3svh, 40px); } }
+@media (max-width: 600px) { :root { --top-gap: 8px; } }
+@media (max-height: 500px) { :root { --top-gap: 6px; } }
 
-#update[hidden] { display: none }
-#update { max-width:100%; padding:8px 12px; border-radius:10px; background:#e5e5dc; overflow-wrap:anywhere }
-#update:disabled { opacity:.6 }
-#updateStatus:not(:empty) { display:block; margin-block:6px; font-size:.94rem }
-#offline { overflow-wrap:anywhere }
+html, body { margin: 0; padding: 0; min-height: 100vh; min-height: 100dvh; background: var(--bg); color: var(--ink); }
+body {
+  padding: calc(env(safe-area-inset-top, 0px) + var(--top-gap))
+           max(14px, env(safe-area-inset-right, 0px))
+           max(12px, env(safe-area-inset-bottom, 0px))
+           max(14px, env(safe-area-inset-left, 0px));
+  display: flex;
+  justify-content: center;
+}
 
-/* Keep the release chooser inside Help. Allow long labels and large text. */
-#versions { margin-block:1rem; border-block:1px solid var(--line,#d3d3c9); overflow-wrap:anywhere }
-#versions summary { display:list-item; margin:0; padding-block:12px; min-height:46px; font-weight:600; cursor:pointer }
-#versions[open] { padding-bottom:10px }
-#versions p { margin:6px 0 12px; font-size:.94rem; line-height:1.5 }
-.current-version { font-weight:600 }
-#pastVersions { list-style:none; padding:0; margin:0 }
-#pastVersions li { display:flex; align-items:center; gap:6px; padding:8px 0; border-top:1px solid var(--line,#d3d3c9); flex-wrap:wrap }
-#pastVersions div { flex:1 0 6rem; font-weight:600; font-variant-numeric:tabular-nums }
-#pastVersions time { display:block; font-weight:400; font-size:.85rem; color:var(--soft,inherit) }
-#pastVersions a,#allVersions { display:flex; align-items:center; justify-content:center; font:inherit; color:inherit; background:var(--line,#e5e5dc); text-decoration:none; padding:8px 12px; border-radius:12px; min-width:48px; min-height:44px; text-align:center; touch-action:manipulation }
-#pastVersions span { display:flex; flex-wrap:wrap; gap:6px; flex:2 0 max-content; max-width:100% }
-#pastVersions a { flex:1 0 auto; min-width:4rem; max-width:100%; overflow-wrap:break-word }
-#allVersions { width:100%; margin-top:4px; cursor:pointer }
-#versions [hidden] { display:none }
-#versions :focus-visible { outline:2px solid currentColor; outline-offset:-2px }
-#pastVersions a:active { opacity:.72 }
-#toast { display:none; position:fixed; inset:max(14px,env(safe-area-inset-top,0px)) auto auto 50%; transform:translateX(-50%); margin:0; padding:10px 16px; border:0; border-radius:999px; background:var(--ink); color:var(--surface); font-size:.94rem; max-width:min(92vw,24rem); text-align:center; box-shadow:0 6px 20px #0003; pointer-events:none; opacity:0; transition:opacity .18s ease }
-#toast:popover-open, #toast.show { display:block; opacity:1 }
+.app-shell { width: min(100%, 56rem); min-width: 0; display: flex; flex-direction: column; gap: 12px; }
+.topbar { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 44px; }
+.brand { display: flex; align-items: baseline; gap: 8px; min-width: 0; flex-wrap: wrap; }
+.brand strong { font-size: 1.15rem; font-weight: 700; letter-spacing: -0.01em; }
+.meta-line { font-size: 0.82rem; color: var(--soft); white-space: nowrap; user-select: text; -webkit-user-select: text; }
+.top-actions { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+
+button, select, #offline {
+  min-width: 44px; min-height: 44px; font: inherit; border: 0; border-radius: 10px;
+  background: var(--btn); color: inherit; padding: 8px 12px; cursor: pointer; touch-action: manipulation;
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px; text-decoration: none;
+}
+button:disabled { opacity: 0.45; cursor: default; }
+button:active:not(:disabled) { filter: brightness(0.92); }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+
+.icon-btn { width: 44px; height: 44px; padding: 0; font-weight: 700; }
+.pill-btn { height: 44px; padding: 0 12px; font-size: 0.82rem; font-weight: 700; letter-spacing: 0.06em; }
+.num { font-variant-numeric: tabular-nums; font-feature-settings: "tnum"; }
+
+.workspace { display: grid; grid-template-columns: minmax(0, 1fr) 310px; gap: 16px; align-items: start; min-width: 0; }
+.stage-col { position: relative; display: flex; flex-direction: column; align-items: center; gap: 10px; min-width: 0; }
+
+.mobile-hud {
+  display: none; width: 100%; background: var(--surface); border: 1px solid var(--line);
+  border-radius: var(--radius); padding: 5px 10px; align-items: center; justify-content: space-between; gap: 8px;
+}
+.mh-item, .mh-next { display: flex; flex-direction: column; min-width: 0; }
+.mh-label { font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--soft); line-height: 1.1; }
+.mh-item output { font-size: 1.04rem; font-weight: 700; line-height: 1.2; }
+.mh-pause { width: 44px; height: 44px; padding: 0; flex-shrink: 0; }
+#mNextCanvas, #mHoldCanvas { width: 44px; height: 24px; border-radius: 4px; }
+
+.stage-wrap {
+  position: relative; width: auto; height: min(600px, calc(100dvh - 160px)); aspect-ratio: 1 / 2;
+  background: var(--board-frame); border-radius: 14px; overflow: hidden; border: 2px solid var(--line);
+  user-select: none; -webkit-user-select: none; touch-action: none;
+}
+#board { display: block; width: 100%; height: 100%; }
+
+.stage-overlay { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; padding: 14px; background: rgba(20, 24, 26, 0.56); }
+body[data-theme="lcd"] .stage-overlay { background: rgba(154, 168, 128, 0.78); }
+
+.overlay-card {
+  width: min(100%, 272px); max-height: 100%; overflow-y: auto; background: var(--surface); color: var(--ink);
+  border: 1px solid var(--line); border-radius: 14px; padding: 16px 14px; text-align: center;
+  display: flex; flex-direction: column; align-items: center; gap: 8px;
+}
+.overlay-title { margin: 0; font-size: 1.3rem; font-weight: 800; }
+.badge-new { display: inline-block; padding: 2px 10px; border-radius: 999px; background: var(--accent); color: var(--accent-ink); font-size: 0.72rem; font-weight: 700; text-transform: uppercase; }
+.final-score { font-size: 2.2rem; font-weight: 800; line-height: 1.05; }
+.final-stats { width: 100%; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; padding: 8px 0; border-block: 1px solid var(--line); }
+.final-stats div { display: flex; flex-direction: column; gap: 2px; }
+.final-stats span { font-size: 0.7rem; color: var(--soft); }
+.final-stats strong { font-size: 0.94rem; font-weight: 700; }
+.target-outcome { margin: 0; font-size: 0.84rem; font-weight: 700; color: var(--accent); }
+.overlay-actions { width: 100%; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+.primary-btn { width: 100%; min-height: 44px; background: var(--accent); color: var(--accent-ink); font-weight: 700; }
+.secondary-btn { width: 100%; min-height: 44px; background: var(--btn); color: var(--ink); font-weight: 600; }
+
+.touch-controls { width: min(100%, 360px); display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; }
+.pad-btn { min-height: 50px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; color: var(--ink); padding: 0; }
+.pad-accent { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+
+.side-panel { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 12px; }
+.seg-group { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; background: var(--bg); padding: 4px; border-radius: 10px; }
+.seg-btn { min-height: 44px; padding: 6px 6px; background: transparent; font-size: 0.86rem; font-weight: 600; border-radius: 8px; }
+.seg-btn.active { background: var(--surface); color: var(--ink); box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08); }
+
+.seed-row { display: flex; align-items: center; justify-content: space-between; margin-top: 8px; font-size: 0.82rem; color: var(--soft); }
+.seed-row code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.82rem; color: var(--ink); }
+.challenge-banner { margin-top: 8px; padding: 6px 10px; border-radius: 8px; background: var(--bg); border-left: 3px solid var(--accent); display: flex; align-items: center; justify-content: space-between; font-size: 0.85rem; }
+
+.stat-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.stat-cell { display: flex; flex-direction: column; align-items: flex-start; gap: 3px; min-width: 0; }
+.stat-label { font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--soft); }
+.stat-num { font-size: 1.5rem; font-weight: 800; line-height: 1.15; }
+.preview-box { width: 76px; height: 44px; border-radius: 6px; display: block; }
+.meta-bar { display: flex; align-items: center; justify-content: space-between; margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--line); font-size: 0.84rem; }
+.level-pill { display: inline-flex; align-items: center; padding: 2px 7px; border-radius: 999px; background: var(--bg); border: 1px solid var(--line); font-size: 0.74rem; font-weight: 700; }
+
+.action-card { display: flex; flex-direction: column; gap: 8px; }
+.action-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.share-btn { width: 100%; min-height: 44px; background: var(--accent); color: var(--accent-ink); font-weight: 700; }
+
+.history-head { font-size: 0.85rem; font-weight: 700; margin-bottom: 6px; }
+.recent-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 4px; }
+.recent-list li { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 0.84rem; padding: 4px 0; border-top: 1px solid var(--line); }
+.recent-list li:first-child { border-top: 0; }
+.recent-tag { font-size: 0.72rem; color: var(--soft); text-transform: uppercase; }
+.recent-empty { margin: 4px 0 0; font-size: 0.82rem; color: var(--soft); }
+.desk-keys { margin: 10px 0 0; padding-top: 8px; border-top: 1px solid var(--line); font-size: 0.76rem; color: var(--soft); }
+
+dialog { color: var(--ink); width: min(92vw, 28rem); max-height: 86dvh; overflow: auto; border: 0; border-radius: 16px; background: var(--surface); padding: 20px; }
+dialog::backdrop { background: rgba(25, 32, 28, 0.45); }
+.dialog-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+h2 { margin: 0; font-size: 1.2rem; }
+h3 { margin: 1rem 0 0.25rem; font-size: 0.95rem; }
+p { margin-top: 0.25rem; }
+.lang-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 0.75rem; }
+.lang-row label { font-weight: 600; flex: 0 0 auto; }
+#language { flex: 1 1 auto; min-width: min(7.4rem, 100%); max-width: 100%; white-space: nowrap; }
+.how-to { margin-top: 0.75rem; padding-top: 0.5rem; border-top: 1px solid var(--line); }
+.how-to ul { margin: 0.35rem 0 0; padding-inline-start: 1.2rem; font-size: 0.9rem; line-height: 1.5; }
+.how-to li { margin-bottom: 0.35rem; }
+#offline { display: block; margin-top: 1rem; text-align: center; overflow-wrap: anywhere; }
+#update[hidden] { display: none; }
+#update { max-width: 100%; padding: 8px 12px; border-radius: 10px; background: var(--btn); overflow-wrap: anywhere; margin-top: 0.75rem; }
+#update:disabled { opacity: 0.6; }
+#updateStatus:not(:empty) { display: block; margin-block: 6px; font-size: 0.92rem; }
+footer { border-top: 1px solid var(--line); margin-top: 1.25rem; padding-top: 0.85rem; font-size: 0.9rem; }
+.footer-links { display: flex; flex-direction: column; align-items: flex-start; gap: 0.2rem; }
+.footer-links a { min-height: 44px; display: inline-flex; align-items: center; }
+footer a, summary { color: var(--accent); cursor: pointer; }
+pre { white-space: pre-wrap; overflow-wrap: anywhere; }
+
+#versions { margin-block: 1rem; border-block: 1px solid var(--line); overflow-wrap: anywhere; }
+#versions summary { display: list-item; margin: 0; padding-block: 12px; min-height: 46px; font-weight: 600; cursor: pointer; }
+#versions[open] { padding-bottom: 10px; }
+#versions p { margin: 6px 0 12px; font-size: 0.92rem; line-height: 1.5; }
+.current-version { font-weight: 600; }
+#pastVersions { list-style: none; padding: 0; margin: 0; }
+#pastVersions li { display: flex; align-items: center; gap: 6px; padding: 8px 0; border-top: 1px solid var(--line); flex-wrap: wrap; }
+#pastVersions div { flex: 1 0 6rem; font-weight: 600; font-variant-numeric: tabular-nums; }
+#pastVersions time { display: block; font-weight: 400; font-size: 0.84rem; color: var(--soft); }
+#pastVersions a, #allVersions { display: flex; align-items: center; justify-content: center; font: inherit; color: inherit; background: var(--btn); text-decoration: none; padding: 8px 12px; border-radius: 10px; min-width: 48px; min-height: 44px; text-align: center; touch-action: manipulation; }
+#pastVersions span { display: flex; flex-wrap: wrap; gap: 6px; flex: 2 0 max-content; max-width: 100%; }
+#pastVersions a { flex: 1 0 auto; min-width: 4rem; max-width: 100%; overflow-wrap: break-word; }
+#allVersions { width: 100%; margin-top: 4px; cursor: pointer; }
+
+#toast {
+  display: none; position: fixed; inset: max(14px, env(safe-area-inset-top, 0px)) auto auto 50%;
+  transform: translateX(-50%); margin: 0; padding: 10px 16px; border: 0; border-radius: 999px;
+  background: var(--ink); color: var(--surface); font-size: 0.92rem; max-width: min(92vw, 24rem);
+  text-align: center; box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2); pointer-events: none; opacity: 0; transition: opacity 0.18s ease;
+}
+#toast:popover-open, #toast.show { display: block; opacity: 1; }
+
+@media (max-width: 859px) {
+  .app-shell { gap: 8px; }
+  .topbar { min-height: 44px; }
+  .brand strong { font-size: 1.05rem; }
+  .meta-line { font-size: 0.74rem; }
+  .workspace { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+  .mobile-hud { display: flex; }
+  .stage-wrap { height: min(50dvh, 420px); }
+  .touch-controls { width: 100%; }
+  .telemetry-card, .desk-keys, #pauseBtn { display: none; }
+  .side-panel { gap: 8px; }
+  .card { padding: 8px 10px; }
+  .action-card { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .action-row { display: contents; }
+}
+
+@media (max-height: 500px) and (min-width: 600px) {
+  body { padding-block: 4px; }
+  .app-shell { gap: 4px; }
+  .topbar { min-height: 44px; }
+  .workspace { grid-template-columns: minmax(0, 1fr) 290px; gap: 10px; align-items: stretch; }
+  .stage-col { gap: 6px; justify-content: center; }
+  .mobile-hud { display: none; }
+  .telemetry-card { display: block; }
+  .history-card, .seed-row, .meta-bar { display: none; }
+  .stage-wrap { position: static; height: calc(100dvh - 108px); }
+  .stage-overlay { inset: 0; padding: 8px; border-radius: 12px; }
+  .overlay-card { width: min(100%, 340px); padding: 10px 14px; gap: 6px; }
+  .overlay-title { font-size: 1.15rem; }
+  .final-score { font-size: 1.65rem; }
+  .final-stats { padding: 4px 0; }
+  .pad-btn { min-height: 44px; }
+  .side-panel { gap: 6px; }
+  .card { padding: 7px 10px; }
+  .stat-grid { gap: 6px; }
+  .stat-num { font-size: 1.25rem; }
+  .action-card { display: flex; flex-direction: column; gap: 6px; }
+  .action-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+  #pauseBtn { display: inline-flex; }
+}
+
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important; animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important; scroll-behavior: auto !important;
+  }
 }
 </style>
 </head>
-<body>
-  <main>
-    <header>
-      <strong dir="ltr">mono-drop</strong>
-      <small id="version" dir="ltr"></small>
-      <button id="help" aria-label="Help" aria-haspopup="dialog">?</button>
+<body data-theme="geo">
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <strong data-text="appTitle">Mono Drop</strong>
+        <span class="meta-line" dir="ltr"><small id="version"></small> · by TaiOne</span>
+      </div>
+      <div class="top-actions">
+        <button id="themeToggle" type="button" class="pill-btn" aria-label="Switch visual theme">GEO</button>
+        <button id="muteBtn" type="button" class="icon-btn" aria-label="Toggle sound" aria-pressed="false">
+          <svg id="iconSoundOn" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+            <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+          </svg>
+          <svg id="iconSoundOff" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" hidden>
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <line x1="23" y1="9" x2="17" y2="15"></line>
+            <line x1="17" y1="9" x2="23" y2="15"></line>
+          </svg>
+        </button>
+        <button id="help" type="button" class="icon-btn" aria-label="Help" aria-haspopup="dialog">?</button>
+      </div>
     </header>
-    <output id="value" dir="ltr">0</output>
-    <section dir="ltr">
-      <button id="subtract" aria-label="−1">−</button>
-      <button id="add" aria-label="+1">+</button>
-    </section>
-    <button id="reset" data-text="clear">Clear</button>
-  </main>
+
+    <main class="workspace">
+      <section class="stage-col" aria-label="Game board">
+        <div class="mobile-hud" aria-live="off">
+          <div class="mh-item">
+            <span class="mh-label" data-text="score">Score</span>
+            <output id="mScoreVal" class="num" dir="ltr">0</output>
+          </div>
+          <div class="mh-item">
+            <span class="mh-label" data-text="lines">Lines</span>
+            <output id="mLinesVal" class="num" dir="ltr">0</output>
+          </div>
+          <div class="mh-next">
+            <span class="mh-label" data-text="next">Next</span>
+            <canvas id="mNextCanvas" width="44" height="24" aria-label="Next piece"></canvas>
+          </div>
+          <div class="mh-next">
+            <span class="mh-label" data-text="hold">Hold</span>
+            <canvas id="mHoldCanvas" width="44" height="24" aria-label="Hold piece"></canvas>
+          </div>
+          <button id="mPauseBtn" type="button" class="mh-pause" aria-label="Pause">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+              <line x1="9" y1="5" x2="9" y2="19"></line>
+              <line x1="15" y1="5" x2="15" y2="19"></line>
+            </svg>
+          </button>
+        </div>
+
+        <div class="stage-wrap">
+          <canvas id="board" width="320" height="640" role="img" aria-label="Mono Drop 8 by 16 grid"></canvas>
+
+          <div id="stageOverlay" class="stage-overlay" hidden>
+            <div id="panelPaused" class="overlay-card" hidden>
+              <h2 class="overlay-title" data-text="paused">Paused</h2>
+              <div class="overlay-actions">
+                <button id="resumeBtn" type="button" class="primary-btn" data-text="resume">Resume</button>
+                <button id="overlayRestartBtn" type="button" class="secondary-btn" data-text="restart">Restart</button>
+              </div>
+            </div>
+
+            <div id="panelGameOver" class="overlay-card" hidden>
+              <span id="newBestBadge" class="badge-new" data-text="newBest" hidden>New Best</span>
+              <h2 class="overlay-title" data-text="gameOver">Top Out</h2>
+              <output id="finalScoreVal" class="final-score num" dir="ltr">0</output>
+              <div class="final-stats">
+                <div><span data-text="lines">Lines</span><strong id="finalLinesVal" class="num" dir="ltr">0</strong></div>
+                <div><span data-text="maxCombo">Max Combo</span><strong id="finalComboVal" class="num" dir="ltr">×1</strong></div>
+                <div><span data-text="level">Level</span><strong id="finalLevelVal" class="num" dir="ltr">1</strong></div>
+              </div>
+              <p id="targetOutcome" class="target-outcome" hidden></p>
+              <div class="overlay-actions">
+                <button id="retryBtn" type="button" class="primary-btn" data-text="playAgain">Play Again</button>
+                <button id="overlayShareBtn" type="button" class="secondary-btn" data-text="shareChallenge">Share</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="touch-controls" dir="ltr">
+          <button id="btnLeft" type="button" class="pad-btn" aria-label="Move Left">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"></polyline></svg>
+          </button>
+          <button id="btnRotate" type="button" class="pad-btn" aria-label="Rotate">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="23 4 23 10 17 10"></polyline><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path></svg>
+          </button>
+          <button id="btnHold" type="button" class="pad-btn" aria-label="Hold">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"></rect><line x1="9" y1="12" x2="15" y2="12"></line></svg>
+          </button>
+          <button id="btnDrop" type="button" class="pad-btn pad-accent" aria-label="Drop">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline><line x1="6" y1="19" x2="18" y2="19"></line></svg>
+          </button>
+          <button id="btnRight" type="button" class="pad-btn" aria-label="Move Right">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"></polyline></svg>
+          </button>
+        </div>
+      </section>
+
+      <aside class="side-panel" aria-label="Stats and controls">
+        <div class="card mode-card">
+          <div class="seg-group" role="group" aria-label="Game mode">
+            <button id="modeArcade" type="button" class="seg-btn active" aria-pressed="true" data-text="arcade">Arcade</button>
+            <button id="modeZen" type="button" class="seg-btn" aria-pressed="false" data-text="zen">Zen</button>
+            <button id="modeDaily" type="button" class="seg-btn" aria-pressed="false" data-text="daily">Daily</button>
+          </div>
+          <div class="seed-row">
+            <span class="seed-label" data-text="seed">Seed</span>
+            <code id="seedTag" class="num" dir="ltr">-</code>
+          </div>
+          <div id="challengeBanner" class="challenge-banner" hidden>
+            <span data-text="challengeTarget">Target</span>
+            <strong id="challengeTargetVal" class="num" dir="ltr">0</strong>
+          </div>
+        </div>
+
+        <div class="card telemetry-card">
+          <div class="stat-grid">
+            <div class="stat-cell">
+              <span class="stat-label" data-text="score">Score</span>
+              <output id="scoreVal" class="stat-num num" dir="ltr">0</output>
+            </div>
+            <div class="stat-cell">
+              <span class="stat-label" data-text="best">Best</span>
+              <output id="bestVal" class="stat-num num" dir="ltr">0</output>
+            </div>
+            <div class="stat-cell">
+              <span class="stat-label" data-text="next">Next</span>
+              <canvas id="nextCanvas" class="preview-box" width="76" height="44" aria-label="Next piece preview"></canvas>
+            </div>
+            <div class="stat-cell">
+              <span class="stat-label" data-text="hold">Hold</span>
+              <canvas id="holdCanvas" class="preview-box" width="76" height="44" aria-label="Hold piece preview"></canvas>
+            </div>
+          </div>
+          <div class="meta-bar">
+            <span><span data-text="lines">Lines</span>: <strong id="linesVal" class="num" dir="ltr">0</strong></span>
+            <span id="levelBadge" class="level-pill num" dir="ltr">LV 1</span>
+          </div>
+        </div>
+
+        <div class="card action-card">
+          <div class="action-row">
+            <button id="pauseBtn" type="button" class="secondary-btn" data-text="pause">Pause</button>
+            <button id="restartBtn" type="button" class="secondary-btn" data-text="restart">Restart</button>
+          </div>
+          <button id="share" type="button" class="share-btn" data-text="shareChallenge">Share</button>
+        </div>
+
+        <div class="card history-card">
+          <div class="history-head">
+            <span data-text="recentRuns">Recent Runs</span>
+          </div>
+          <ul id="recentList" class="recent-list"></ul>
+          <p id="recentEmpty" class="recent-empty" data-text="noRunsYet">Complete a run to log local history.</p>
+          <p class="desk-keys" data-text="deskKeys">← → Move · ↑ Rotate · C Hold · Space Drop · P Pause</p>
+        </div>
+      </aside>
+    </main>
+  </div>
+
   <dialog aria-labelledby="guide">
-    <form method="dialog">
+    <form method="dialog" class="dialog-head">
       <h2 id="guide" data-text="help">Help</h2>
       <button id="close" aria-label="Close">×</button>
     </form>
@@ -108,7 +417,14 @@ pre { white-space:pre-wrap; overflow-wrap:anywhere }
       <label for="language" data-text="language">Language</label>
       <select id="language" aria-label="Language"></select>
     </div>
-    <button id="share" type="button" data-text="share">Share</button>
+    <div class="how-to">
+      <h3 data-text="howToTitle">How to play</h3>
+      <ul>
+        <li data-text="rulePieces">An original 8×16 board with 1-to-5-cell geometric polyominoes (including single-cell gap fillers and 5-cell crosses).</li>
+        <li data-text="ruleClear">Fill complete rows to clear them and chain combos; clear the entire board for +1200 All Clear bonus.</li>
+        <li data-text="ruleHold">Press C or tap Hold to swap pieces; switch between Arcade, Zen (no timer), and Daily seed modes.</li>
+      </ul>
+    </div>
     <p data-text="fixedVersion"></p>
     <footer>
       <p data-text="author"></p>
@@ -797,6 +1113,589 @@ const messages = {
   }
 };
 
+const gameMessages = {
+  "en": {
+    "appTitle": "Mono Drop",
+    "score": "Score",
+    "best": "Best",
+    "lines": "Lines",
+    "next": "Next",
+    "hold": "Hold",
+    "maxCombo": "Max Combo",
+    "level": "Level",
+    "arcade": "Arcade",
+    "zen": "Zen",
+    "daily": "Daily",
+    "seed": "Seed",
+    "challengeTarget": "Target",
+    "pause": "Pause",
+    "paused": "Paused",
+    "resume": "Resume",
+    "restart": "Restart",
+    "playAgain": "Play Again",
+    "shareChallenge": "Share Challenge",
+    "gameOver": "Top Out",
+    "newBest": "New Best",
+    "recentRuns": "Recent Runs",
+    "noRunsYet": "Complete a run to log local history.",
+    "deskKeys": "← → Move · ↑ Rotate · C Hold · Space Drop · P Pause",
+    "howToTitle": "How to play",
+    "rulePieces": "An original 8×16 board with 1-to-5-cell geometric polyominoes (including single-cell gap fillers and 5-cell crosses).",
+    "ruleClear": "Fill complete rows to clear them and chain combos; clear the entire board for +1200 All Clear bonus.",
+    "ruleHold": "Press C or tap Hold to swap pieces; switch between Arcade, Zen (no timer), and Daily seed modes.",
+    "targetBeaten": "Target beaten!",
+    "targetMissed": "Below target — try again"
+  },
+  "zh-TW": {
+    "appTitle": "極簡落塊",
+    "score": "分數",
+    "best": "最佳",
+    "lines": "消行",
+    "next": "下一個",
+    "hold": "暫存",
+    "maxCombo": "最高連擊",
+    "level": "等級",
+    "arcade": "街機",
+    "zen": "休閒",
+    "daily": "每日",
+    "seed": "種子碼",
+    "challengeTarget": "挑戰目標",
+    "pause": "暫停",
+    "paused": "已暫停",
+    "resume": "繼續",
+    "restart": "重來",
+    "playAgain": "再玩一局",
+    "shareChallenge": "分享挑戰",
+    "gameOver": "觸頂結束",
+    "newBest": "新紀錄",
+    "recentRuns": "近期紀錄",
+    "noRunsYet": "完成一局後會記錄於本機。",
+    "deskKeys": "← → 移動 · ↑ 旋轉 · C 暫存 · Space 落底 · P 暫停",
+    "howToTitle": "玩法說明",
+    "rulePieces": "原創 8×16 盤面搭配 1 至 5 格多格塊（含單格補洞塊、U 型與十字塊）。",
+    "ruleClear": "填滿整橫列即可消除並累積連消倍率；全盤清空額外獲得 +1200 清屏加分。",
+    "ruleHold": "按 C 或點暫存鈕可互換保留方塊；支援街機、休閒（無計時）與每日種子模式。",
+    "targetBeaten": "成功超越挑戰目標！",
+    "targetMissed": "未達挑戰目標，再試一次"
+  },
+  "zh-CN": {
+    "appTitle": "极简落块",
+    "score": "分数",
+    "best": "最佳",
+    "lines": "消行",
+    "next": "下一个",
+    "hold": "暂存",
+    "maxCombo": "最高连击",
+    "level": "等级",
+    "arcade": "街机",
+    "zen": "休闲",
+    "daily": "每日",
+    "seed": "种子码",
+    "challengeTarget": "挑战目标",
+    "pause": "暂停",
+    "paused": "已暂停",
+    "resume": "继续",
+    "restart": "重来",
+    "playAgain": "再来一局",
+    "shareChallenge": "分享挑战",
+    "gameOver": "触顶结束",
+    "newBest": "新纪录",
+    "recentRuns": "近期记录",
+    "noRunsYet": "完成一局后将记录在本地。",
+    "deskKeys": "← → 移动 · ↑ 旋转 · C 暂存 · Space 直落 · P 暂停",
+    "howToTitle": "玩法说明",
+    "rulePieces": "原创 8×16 棋盘搭配 1 至 5 格多格块（含单格补洞块、U 型与十字块）。",
+    "ruleClear": "填满整行即可消除并累积连消加分；全盘清空额外获得 +1200 奖励。",
+    "ruleHold": "按 C 或点暂存键可交换方块；支持街机、休闲（无倒计时）与每日种子模式。",
+    "targetBeaten": "已超越挑战目标！",
+    "targetMissed": "未达挑战目标，再试一次"
+  },
+  "ja": {
+    "appTitle": "モノドロップ",
+    "score": "スコア",
+    "best": "ベスト",
+    "lines": "ライン",
+    "next": "次",
+    "hold": "ホールド",
+    "maxCombo": "最大コンボ",
+    "level": "レベル",
+    "arcade": "アーケード",
+    "zen": "禅",
+    "daily": "デイリー",
+    "seed": "シード",
+    "challengeTarget": "目標スコア",
+    "pause": "一時停止",
+    "paused": "一時停止",
+    "resume": "再開",
+    "restart": "リスタート",
+    "playAgain": "もう一度",
+    "shareChallenge": "挑戦を共有",
+    "gameOver": "ゲームオーバー",
+    "newBest": "自己ベスト",
+    "recentRuns": "最近の記録",
+    "noRunsYet": "プレイするとローカルに記録されます。",
+    "deskKeys": "← → 移動 · ↑ 回転 · C ホールド · Space 落下 · P 停止",
+    "howToTitle": "遊び方",
+    "rulePieces": "独自の8×16盤面と1〜5マスのポリオミノ（1マス埋め・十字・U字など）。",
+    "ruleClear": "横1列を揃えて消去。全消しで +1200 ボーナス。",
+    "ruleHold": "Cキーでホールド交換。アーケード・禅（無制限）・デイリー対応。",
+    "targetBeaten": "目標達成！",
+    "targetMissed": "目標未達 — もう一度挑戦"
+  },
+  "ko": {
+    "appTitle": "모노 드롭",
+    "score": "점수",
+    "best": "최고",
+    "lines": "줄",
+    "next": "다음",
+    "hold": "홀드",
+    "maxCombo": "최대 콤보",
+    "level": "레벨",
+    "arcade": "아케이드",
+    "zen": "여유",
+    "daily": "데일리",
+    "seed": "시드",
+    "challengeTarget": "목표 점수",
+    "pause": "일시정지",
+    "paused": "일시정지",
+    "resume": "계속",
+    "restart": "다시 시작",
+    "playAgain": "다시 플레이",
+    "shareChallenge": "도전 공유",
+    "gameOver": "게임 오버",
+    "newBest": "신기록",
+    "recentRuns": "최근 기록",
+    "noRunsYet": "한 판을 마치면 로컬에 기록됩니다.",
+    "deskKeys": "← → 이동 · ↑ 회전 · C 홀드 · Space 낙하 · P 정지",
+    "howToTitle": "플레이 방법",
+    "rulePieces": "독창적인 8×16 보드와 1~5칸 기하학 블록(단일 보완 블록, 십자, U자 포함).",
+    "ruleClear": "가로줄을 채워 제거하고 콤보를 쌓으세요. 올클리어 시 +1200 보너스.",
+    "ruleHold": "C 키로 블록을 보관하고 아케이드/여유/데일리 모드를 선택하세요.",
+    "targetBeaten": "목표 달성!",
+    "targetMissed": "목표 미달 — 다시 도전하세요"
+  },
+  "es": {
+    "appTitle": "Mono Drop",
+    "score": "Puntos",
+    "best": "Mejor",
+    "lines": "Líneas",
+    "next": "Siguiente",
+    "hold": "Guardar",
+    "maxCombo": "Combo máx.",
+    "level": "Nivel",
+    "arcade": "Arcade",
+    "zen": "Zen",
+    "daily": "Diario",
+    "seed": "Semilla",
+    "challengeTarget": "Objetivo",
+    "pause": "Pausa",
+    "paused": "Pausa",
+    "resume": "Reanudar",
+    "restart": "Reiniciar",
+    "playAgain": "Jugar otra vez",
+    "shareChallenge": "Compartir reto",
+    "gameOver": "Tope alcanzado",
+    "newBest": "Nuevo récord",
+    "recentRuns": "Partidas recientes",
+    "noRunsYet": "Completa una partida para guardar historial local.",
+    "deskKeys": "← → Mover · ↑ Girar · C Guardar · Espacio Soltar · P Pausa",
+    "howToTitle": "Cómo jugar",
+    "rulePieces": "Tablero 8×16 original con poliominós geométricos de 1 a 5 celdas.",
+    "ruleClear": "Completa filas para limpiarlas y encadenar combos; tablero vacío da +1200.",
+    "ruleHold": "Pulsa C para guardar piezas; elige Arcade, Zen sin reloj o Diario.",
+    "targetBeaten": "¡Objetivo superado!",
+    "targetMissed": "Por debajo del objetivo — inténtalo de nuevo"
+  },
+  "pt": {
+    "appTitle": "Mono Drop",
+    "score": "Pontos",
+    "best": "Melhor",
+    "lines": "Linhas",
+    "next": "Próximo",
+    "hold": "Reserva",
+    "maxCombo": "Combo máx.",
+    "level": "Nível",
+    "arcade": "Arcade",
+    "zen": "Zen",
+    "daily": "Diário",
+    "seed": "Semente",
+    "challengeTarget": "Meta",
+    "pause": "Pausar",
+    "paused": "Pausado",
+    "resume": "Continuar",
+    "restart": "Reiniciar",
+    "playAgain": "Jogar de novo",
+    "shareChallenge": "Compartilhar desafio",
+    "gameOver": "Topo atingido",
+    "newBest": "Novo recorde",
+    "recentRuns": "Partidas recentes",
+    "noRunsYet": "Conclua uma partida para salvar o histórico local.",
+    "deskKeys": "← → Mover · ↑ Girar · C Reserva · Espaço Cair · P Pausar",
+    "howToTitle": "Como jogar",
+    "rulePieces": "Tabuleiro 8×16 original com poliominós geométricos de 1 a 5 blocos.",
+    "ruleClear": "Complete linhas para limpar e pontuar; limpar tudo rende +1200.",
+    "ruleHold": "Use C para reservar peças; alterne entre Arcade, Zen e Diário.",
+    "targetBeaten": "Meta superada!",
+    "targetMissed": "Abaixo da meta — tente novamente"
+  },
+  "fr": {
+    "appTitle": "Mono Drop",
+    "score": "Score",
+    "best": "Record",
+    "lines": "Lignes",
+    "next": "Suivant",
+    "hold": "Réserve",
+    "maxCombo": "Combo max",
+    "level": "Niveau",
+    "arcade": "Arcade",
+    "zen": "Zen",
+    "daily": "Quotidien",
+    "seed": "Graine",
+    "challengeTarget": "Objectif",
+    "pause": "Pause",
+    "paused": "En pause",
+    "resume": "Reprendre",
+    "restart": "Recommencer",
+    "playAgain": "Rejouer",
+    "shareChallenge": "Partager le défi",
+    "gameOver": "Sommet atteint",
+    "newBest": "Nouveau record",
+    "recentRuns": "Parties récentes",
+    "noRunsYet": "Terminez une partie pour enregistrer l’historique local.",
+    "deskKeys": "← → Bouger · ↑ Pivoter · C Réserve · Espace Poser · P Pause",
+    "howToTitle": "Règles du jeu",
+    "rulePieces": "Grille 8×16 originale avec polyominos géométriques de 1 à 5 cases.",
+    "ruleClear": "Remplissez des lignes complètes pour marquer ; grille vide = +1200.",
+    "ruleHold": "Appuyez sur C pour échanger la pièce ; modes Arcade, Zen et Quotidien.",
+    "targetBeaten": "Objectif battu !",
+    "targetMissed": "Sous l’objectif — réessayez"
+  },
+  "de": {
+    "appTitle": "Mono Drop",
+    "score": "Punkte",
+    "best": "Bestwert",
+    "lines": "Reihen",
+    "next": "Nächstes",
+    "hold": "Halten",
+    "maxCombo": "Max. Kombo",
+    "level": "Stufe",
+    "arcade": "Arcade",
+    "zen": "Zen",
+    "daily": "Täglich",
+    "seed": "Seed",
+    "challengeTarget": "Ziel",
+    "pause": "Pause",
+    "paused": "Pausiert",
+    "resume": "Weiter",
+    "restart": "Neustart",
+    "playAgain": "Nochmal",
+    "shareChallenge": "Challenge teilen",
+    "gameOver": "Rand erreicht",
+    "newBest": "Neuer Rekord",
+    "recentRuns": "Letzte Runden",
+    "noRunsYet": "Beende eine Runde für die lokale Historie.",
+    "deskKeys": "← → Bewegen · ↑ Drehen · C Halten · Leertaste Fallen · P Pause",
+    "howToTitle": "Spielanleitung",
+    "rulePieces": "Eigenes 8×16-Feld mit 1- bis 5-Felder-Polyominos inklusive Einzelblock.",
+    "ruleClear": "Volle Reihen räumen und Kombos sammeln; komplett leer gibt +1200.",
+    "ruleHold": "Mit C Steine tauschen; wähle Arcade, Zen ohne Zeitdruck oder Täglich.",
+    "targetBeaten": "Ziel geschlagen!",
+    "targetMissed": "Unter dem Ziel — nochmal versuchen"
+  },
+  "it": {
+    "appTitle": "Mono Drop",
+    "score": "Punti",
+    "best": "Record",
+    "lines": "Righe",
+    "next": "Prossimo",
+    "hold": "Riserva",
+    "maxCombo": "Combo max",
+    "level": "Livello",
+    "arcade": "Arcade",
+    "zen": "Zen",
+    "daily": "Giornaliero",
+    "seed": "Seme",
+    "challengeTarget": "Obiettivo",
+    "pause": "Pausa",
+    "paused": "In pausa",
+    "resume": "Riprendi",
+    "restart": "Ricomincia",
+    "playAgain": "Gioca ancora",
+    "shareChallenge": "Condividi sfida",
+    "gameOver": "Cima raggiunta",
+    "newBest": "Nuovo record",
+    "recentRuns": "Partite recenti",
+    "noRunsYet": "Completa una partita per salvare lo storico locale.",
+    "deskKeys": "← → Muovi · ↑ Ruota · C Riserva · Spazio Lascia · P Pausa",
+    "howToTitle": "Come giocare",
+    "rulePieces": "Griglia 8×16 originale con polimini geometrici da 1 a 5 celle.",
+    "ruleClear": "Completa righe intere per eliminarle; svuotare la griglia vale +1200.",
+    "ruleHold": "Premi C per mettere da parte un pezzo; modalità Arcade, Zen e Giornaliero.",
+    "targetBeaten": "Obiettivo superato!",
+    "targetMissed": "Sotto l’obiettivo — riprova"
+  },
+  "ru": {
+    "appTitle": "Mono Drop",
+    "score": "Счёт",
+    "best": "Рекорд",
+    "lines": "Линии",
+    "next": "Далее",
+    "hold": "Запас",
+    "maxCombo": "Макс. комбо",
+    "level": "Уровень",
+    "arcade": "Аркада",
+    "zen": "Дзен",
+    "daily": "День",
+    "seed": "Сид",
+    "challengeTarget": "Цель",
+    "pause": "Пауза",
+    "paused": "Пауза",
+    "resume": "Продолжить",
+    "restart": "Заново",
+    "playAgain": "Ещё раз",
+    "shareChallenge": "Поделиться вызовом",
+    "gameOver": "Верх поля",
+    "newBest": "Новый рекорд",
+    "recentRuns": "Последние игры",
+    "noRunsYet": "Завершите партию для сохранения истории.",
+    "deskKeys": "← → Сдвиг · ↑ Поворот · C Запас · Пробел Сброс · P Пауза",
+    "howToTitle": "Как играть",
+    "rulePieces": "Поле 8×16 и оригинальные полимино из 1–5 клеток.",
+    "ruleClear": "Заполняйте ряды для очистки; полная очистка поля даёт +1200.",
+    "ruleHold": "Клавиша C меняет фигуру в запасе; доступны Аркада, Дзен и День.",
+    "targetBeaten": "Цель побита!",
+    "targetMissed": "Ниже цели — попробуйте ещё"
+  },
+  "tr": {
+    "appTitle": "Mono Drop",
+    "score": "Puan",
+    "best": "En İyi",
+    "lines": "Satır",
+    "next": "Sonraki",
+    "hold": "Tut",
+    "maxCombo": "Maks Kombo",
+    "level": "Seviye",
+    "arcade": "Arcade",
+    "zen": "Zen",
+    "daily": "Günlük",
+    "seed": "Tohum",
+    "challengeTarget": "Hedef",
+    "pause": "Duraklat",
+    "paused": "Duraklatıldı",
+    "resume": "Devam Et",
+    "restart": "Yeniden",
+    "playAgain": "Tekrar Oyna",
+    "shareChallenge": "Meydan Oku",
+    "gameOver": "Tepeye Ulaştı",
+    "newBest": "Yeni Rekor",
+    "recentRuns": "Son Oyunlar",
+    "noRunsYet": "Yerel geçmiş için bir oyun tamamla.",
+    "deskKeys": "← → Taşı · ↑ Döndür · C Tut · Boşluk Bırak · P Duraklat",
+    "howToTitle": "Nasıl oynanır",
+    "rulePieces": "1 ila 5 hücreli özgün geometrik parçalarla 8×16 tahta.",
+    "ruleClear": "Tam satırları doldurup temizle; tüm tahtayı boşaltmak +1200 verir.",
+    "ruleHold": "Parça saklamak için C tuşuna bas; Arcade, Zen ve Günlük modları dene.",
+    "targetBeaten": "Hedef geçildi!",
+    "targetMissed": "Hedefin altında — tekrar dene"
+  },
+  "ar": {
+    "appTitle": "Mono Drop",
+    "score": "النقاط",
+    "best": "الأفضل",
+    "lines": "الصفوف",
+    "next": "التالي",
+    "hold": "حفظ",
+    "maxCombo": "أعلى سلسلة",
+    "level": "المستوى",
+    "arcade": "أركيد",
+    "zen": "هادئ",
+    "daily": "يومي",
+    "seed": "البذرة",
+    "challengeTarget": "الهدف",
+    "pause": "إيقاف",
+    "paused": "متوقف",
+    "resume": "متابعة",
+    "restart": "إعادة",
+    "playAgain": "العب مجددًا",
+    "shareChallenge": "مشاركة التحدي",
+    "gameOver": "وصل للقمة",
+    "newBest": "رقم جديد",
+    "recentRuns": "الجولات الأخيرة",
+    "noRunsYet": "أكمل جولة لحفظ السجل محليًا.",
+    "deskKeys": "← → تحريك · ↑ تدوير · C حفظ · مسافة إسقاط · P إيقاف",
+    "howToTitle": "طريقة اللعب",
+    "rulePieces": "شبكة 8×16 أصلية مع قطع هندسية من 1 إلى 5 مربعات.",
+    "ruleClear": "املأ الصفوف الكاملة لإزالتها؛ مسح اللوحة بالكامل يمنح +1200.",
+    "ruleHold": "اضغط C لحفظ القطعة وتبديلها؛ جرب الأركيد والهادئ واليومي.",
+    "targetBeaten": "تم تجاوز الهدف!",
+    "targetMissed": "أقل من الهدف — حاول مجددًا"
+  },
+  "hi": {
+    "appTitle": "Mono Drop",
+    "score": "स्कोर",
+    "best": "सर्वश्रेष्ठ",
+    "lines": "पंक्तियाँ",
+    "next": "अगला",
+    "hold": "होल्ड",
+    "maxCombo": "अधिकतम कॉम्बो",
+    "level": "स्तर",
+    "arcade": "आर्केड",
+    "zen": "ज़ेन",
+    "daily": "दैनिक",
+    "seed": "सीड",
+    "challengeTarget": "लक्ष्य",
+    "pause": "रोकें",
+    "paused": "रुका हुआ",
+    "resume": "जारी रखें",
+    "restart": "फिर शुरू",
+    "playAgain": "फिर खेलें",
+    "shareChallenge": "चुनौती साझा करें",
+    "gameOver": "शीर्ष भरा",
+    "newBest": "नया रिकॉर्ड",
+    "recentRuns": "हाल के खेल",
+    "noRunsYet": "स्थानीय इतिहास के लिए एक खेल पूरा करें।",
+    "deskKeys": "← → हिलाएं · ↑ घुमाएं · C होल्ड · Space गिराएं · P रोकें",
+    "howToTitle": "कैसे खेलें",
+    "rulePieces": "1 से 5 सेल वाले मूल ज्यामितीय टुकड़ों के साथ 8×16 बोर्ड।",
+    "ruleClear": "पूरी पंक्ति भरकर साफ़ करें; पूरा बोर्ड खाली करने पर +1200 बोनस।",
+    "ruleHold": "टुकड़ा बदलने के लिए C दबाएं; आर्केड, ज़ेन और दैनिक मोड चुनें।",
+    "targetBeaten": "लक्ष्य पार हुआ!",
+    "targetMissed": "लक्ष्य से कम — फिर प्रयास करें"
+  },
+  "bn": {
+    "appTitle": "Mono Drop",
+    "score": "স্কোর",
+    "best": "সেরা",
+    "lines": "সারি",
+    "next": "পরবর্তী",
+    "hold": "হোল্ড",
+    "maxCombo": "সর্বোচ্চ কম্বো",
+    "level": "লেভেল",
+    "arcade": "আর্কেড",
+    "zen": "জেন",
+    "daily": "দৈনিক",
+    "seed": "সিড",
+    "challengeTarget": "লক্ষ্য",
+    "pause": "বিরতি",
+    "paused": "বিরতি",
+    "resume": "চালিয়ে যান",
+    "restart": "আবার শুরু",
+    "playAgain": "আবার খেলুন",
+    "shareChallenge": "চ্যালেঞ্জ শেয়ার",
+    "gameOver": "শীর্ষ পূর্ণ",
+    "newBest": "নতুন রেকর্ড",
+    "recentRuns": "সাম্প্রতিক খেলা",
+    "noRunsYet": "স্থানীয় ইতিহাসের জন্য একটি খেলা শেষ করুন।",
+    "deskKeys": "← → সরান · ↑ ঘোরান · C হোল্ড · Space ফেলুন · P বিরতি",
+    "howToTitle": "খেলার নিয়ম",
+    "rulePieces": "১ থেকে ৫ ঘরের মৌলিক জ্যামিতিক টুকরোসহ 8×16 বোর্ড।",
+    "ruleClear": "সম্পূর্ণ সারি পূরণ করে মুছুন; পুরো বোর্ড সাফ করলে +1200 বোনাস।",
+    "ruleHold": "টুকরো বদলাতে C চাপুন; আর্কেড, জেন ও দৈনিক মোডে খেলুন।",
+    "targetBeaten": "লক্ষ্য অতিক্রম!",
+    "targetMissed": "লক্ষ্যের নিচে — আবার চেষ্টা করুন"
+  },
+  "id": {
+    "appTitle": "Mono Drop",
+    "score": "Skor",
+    "best": "Terbaik",
+    "lines": "Baris",
+    "next": "Berikutnya",
+    "hold": "Simpan",
+    "maxCombo": "Kombo Maks",
+    "level": "Level",
+    "arcade": "Arkade",
+    "zen": "Zen",
+    "daily": "Harian",
+    "seed": "Seed",
+    "challengeTarget": "Target",
+    "pause": "Jeda",
+    "paused": "Jeda",
+    "resume": "Lanjut",
+    "restart": "Ulang",
+    "playAgain": "Main Lagi",
+    "shareChallenge": "Bagikan Tantangan",
+    "gameOver": "Penuh",
+    "newBest": "Rekor Baru",
+    "recentRuns": "Riwayat Terbaru",
+    "noRunsYet": "Selesaikan satu permainan untuk mencatat riwayat lokal.",
+    "deskKeys": "← → Geser · ↑ Putar · C Simpan · Spasi Jatuh · P Jeda",
+    "howToTitle": "Cara bermain",
+    "rulePieces": "Papan 8×16 orisinal dengan poliomino geometris 1 hingga 5 sel.",
+    "ruleClear": "Isi baris penuh untuk menghapus; bersihkan seluruh papan untuk +1200.",
+    "ruleHold": "Tekan C untuk menukar blok simpanan; pilih Arkade, Zen, atau Harian.",
+    "targetBeaten": "Target terlampaui!",
+    "targetMissed": "Belum mencapai target — coba lagi"
+  },
+  "vi": {
+    "appTitle": "Mono Drop",
+    "score": "Điểm",
+    "best": "Cao nhất",
+    "lines": "Hàng",
+    "next": "Tiếp theo",
+    "hold": "Giữ",
+    "maxCombo": "Combo cao nhất",
+    "level": "Cấp",
+    "arcade": "Arcade",
+    "zen": "Thư giãn",
+    "daily": "Hằng ngày",
+    "seed": "Hạt giống",
+    "challengeTarget": "Mục tiêu",
+    "pause": "Tạm dừng",
+    "paused": "Tạm dừng",
+    "resume": "Tiếp tục",
+    "restart": "Chơi lại",
+    "playAgain": "Chơi lại",
+    "shareChallenge": "Chia sẻ thử thách",
+    "gameOver": "Chạm đỉnh",
+    "newBest": "Kỷ lục mới",
+    "recentRuns": "Lượt gần đây",
+    "noRunsYet": "Hoàn thành một lượt để lưu lịch sử cục bộ.",
+    "deskKeys": "← → Di chuyển · ↑ Xoay · C Giữ · Space Thả · P Dừng",
+    "howToTitle": "Cách chơi",
+    "rulePieces": "Bảng 8×16 nguyên bản với khối đa giác từ 1 đến 5 ô.",
+    "ruleClear": "Lấp đầy hàng ngang để xóa; dọn sạch cả bảng nhận +1200 điểm.",
+    "ruleHold": "Nhấn C để cất khối dự phòng; chọn Arcade, Thư giãn hoặc Hằng ngày.",
+    "targetBeaten": "Đã vượt mục tiêu!",
+    "targetMissed": "Chưa đạt mục tiêu — thử lại"
+  },
+  "th": {
+    "appTitle": "Mono Drop",
+    "score": "คะแนน",
+    "best": "สูงสุด",
+    "lines": "แถว",
+    "next": "ถัดไป",
+    "hold": "พักไว้",
+    "maxCombo": "คอมโบสูงสุด",
+    "level": "ระดับ",
+    "arcade": "อาร์เคด",
+    "zen": "เซน",
+    "daily": "รายวัน",
+    "seed": "ซีด",
+    "challengeTarget": "เป้าหมาย",
+    "pause": "หยุด",
+    "paused": "หยุดชั่วคราว",
+    "resume": "เล่นต่อ",
+    "restart": "เริ่มใหม่",
+    "playAgain": "เล่นอีกครั้ง",
+    "shareChallenge": "แชร์คำท้า",
+    "gameOver": "เต็มกระดาน",
+    "newBest": "สถิติใหม่",
+    "recentRuns": "รอบล่าสุด",
+    "noRunsYet": "เล่นจบหนึ่งรอบเพื่อบันทึกประวัติในเครื่อง",
+    "deskKeys": "← → เลื่อน · ↑ หมุน · C พัก · Space วาง · P หยุด",
+    "howToTitle": "วิธีเล่น",
+    "rulePieces": "กระดาน 8×16 แบบต้นฉบับ พร้อมบล็อกเรขาคณิต 1 ถึง 5 ช่อง",
+    "ruleClear": "เติมเต็มแถวแนวนอนเพื่อลบ ล้างทั้งกระดานรับโบนัส +1200",
+    "ruleHold": "กด C เพื่อสลับบล็อกที่พักไว้ เลือกเล่นอาร์เคด เซน หรือรายวัน",
+    "targetBeaten": "ทำลายเป้าหมายแล้ว!",
+    "targetMissed": "ยังไม่ถึงเป้าหมาย — ลองอีกครั้ง"
+  }
+};
+
+for (const [lang, extra] of Object.entries(gameMessages)) {
+  if (messages[lang]) Object.assign(messages[lang], extra);
+}
+
 function matchLanguage(tag) {
   if (!tag) return;
   const [base, ...parts] = tag.toLowerCase().replaceAll('_', '-').split('-');
@@ -818,90 +1717,728 @@ if (typeof module !== 'undefined') module.exports = { messages, matchLanguage, d
 <script>
 'use strict';
 
-const el = id => document.getElementById(id);
-const storageKey = 'mono-drop.language';
-const language = el('language');
-const dialog = document.querySelector('dialog');
-const toast = el('toast');
-let toastTimer = 0;
-function showToast(message, durationMs = 1800) {
-  if (!toast) return;
-  clearTimeout(toastTimer);
-  toast.textContent = String(message ?? '');
-  if (typeof toast.showPopover === 'function') {
-    try { if (toast.matches(':popover-open')) toast.hidePopover(); } catch {}
-    try { toast.showPopover(); } catch {}
-  }
-  toast.classList.add('show');
-  toastTimer = setTimeout(() => {
-    toast.classList.remove('show');
-    if (typeof toast.hidePopover === 'function') {
-      try { if (toast.matches(':popover-open')) toast.hidePopover(); } catch {}
-    }
-  }, durationMs);
-}
-let choice = matchLanguage(new URLSearchParams(location.search).get('lang'));
-try { choice ||= matchLanguage(localStorage.getItem(storageKey)); } catch {}
-el('version').textContent = RELEASE;
-language.add(new Option('', 'auto'));
-for (const [code, text] of Object.entries(messages)) language.add(new Option(text.name,code));
+(function (root) {
+  const COLS = 8;
+  const ROWS = 16;
 
-function translate() {
-  const code = choice || detectLanguage(navigator.languages, navigator.language);
-  const t = messages[code];
-  document.documentElement.lang = code;
-  document.documentElement.dir = code === 'ar' ? 'rtl' : 'ltr';
-  language.options[0].textContent = t.auto;
-  language.value = choice || 'auto';
-  for (const id of ['language','help','close']) el(id).setAttribute('aria-label',t[id]);
-  for (const node of document.querySelectorAll('[data-text]')) node.textContent = t[node.dataset.text];
-  const moreApps = el('moreApps');
-  if (moreApps) moreApps.setAttribute('aria-label', t.moreAppsAria);
-  const fb = el('feedback');
-  if (fb) {
-    const ver = typeof RELEASE === 'string' ? RELEASE : '';
-    const params = new URLSearchParams({ app: 'mono-drop', v: ver, lang: code });
-    fb.setAttribute('href', 'https://peterkuo.github.io/webApps/feedback/?' + params.toString());
+  // Original 8-piece mixed polyomino set (1-cell to 5-cell, distinct from standard 7 tetrominoes)
+  const SHAPES = [
+    { id: 1, name: 'dot', cells: [[0, 0]] },
+    { id: 2, name: 'domino', cells: [[0, 0], [1, 0]] },
+    { id: 3, name: 'triBar', cells: [[-1, 0], [0, 0], [1, 0]] },
+    { id: 4, name: 'triCorner', cells: [[0, 0], [1, 0], [0, 1]] },
+    { id: 5, name: 'square', cells: [[0, 0], [1, 0], [0, 1], [1, 1]] },
+    { id: 6, name: 'stair', cells: [[-1, 0], [0, 0], [0, 1], [1, 1]] },
+    { id: 7, name: 'uCup', cells: [[-1, 0], [-1, 1], [0, 1], [1, 1], [1, 0]] },
+    { id: 8, name: 'plus', cells: [[0, -1], [-1, 0], [0, 0], [1, 0], [0, 1]] }
+  ];
+
+  function hashSeed(str) {
+    let h = 2166136261 >>> 0;
+    const s = String(str ?? 'mono-drop');
+    for (let i = 0; i < s.length; i++) {
+      h ^= s.charCodeAt(i);
+      h = Math.imul(h, 16777619) >>> 0;
+    }
+    return h || 1;
   }
-}
-language.onchange = () => {
-  choice = matchLanguage(language.value);
-  try {
-    if (choice) localStorage.setItem(storageKey, choice);
-    else localStorage.removeItem(storageKey);
-  } catch {}
-  if (location.protocol !== 'file:') {
-    const url = new URL(location.href);
-    url.searchParams.delete('lang');
-    history.replaceState(null,'',url);
+
+  function nextRand(rngState) {
+    let a = ((rngState >>> 0) + 0x6d2b79f5) >>> 0;
+    let t = Math.imul(a ^ (a >>> 15), 1 | a);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return { nextState: a, value: ((t ^ (t >>> 14)) >>> 0) / 4294967296 };
   }
-  translate();
-};
-window.addEventListener('languagechange',()=>{ if (!choice) translate(); });
-el('help').onclick = () => dialog.showModal();
-const shareBtn = el('share');
-if (shareBtn) {
-  // For result/interactive apps, move #share to the main page and include a readable summary (R053/R102).
-  shareBtn.onclick = async () => {
-    const code = choice || detectLanguage(navigator.languages, navigator.language);
-    const t = messages[code];
-    const url = /^https?:$/.test(location.protocol) ? location.origin + location.pathname : '';
-    const title = document.title;
-    const summary = url ? `${title} — ${url}` : title;
-    if (typeof navigator.share === 'function') {
-      try {
-        await navigator.share(url ? { title, text: title, url } : { title, text: title });
-        return;
-      } catch (err) {
-        if (err && err.name === 'AbortError') return;
+
+  function todaySeed(date = new Date()) {
+    const y = date.getFullYear();
+    const m = String(date.getMonth() + 1).padStart(2, '0');
+    const d = String(date.getDate()).padStart(2, '0');
+    return `${y}-${m}-${d}`;
+  }
+
+  function refillBag(rngState) {
+    const bag = SHAPES.map((_, idx) => idx);
+    let rState = rngState;
+    for (let i = bag.length - 1; i > 0; i--) {
+      const r = nextRand(rState);
+      rState = r.nextState;
+      const j = Math.floor(r.value * (i + 1));
+      const tmp = bag[i];
+      bag[i] = bag[j];
+      bag[j] = tmp;
+    }
+    return { bag, rngState: rState };
+  }
+
+  function rotateCells(cells, rot) {
+    let cur = cells;
+    for (let i = 0; i < (rot % 4 + 4) % 4; i++) {
+      cur = cur.map(([x, y]) => [-y, x]);
+    }
+    return cur;
+  }
+
+  function getPieceCells(piece) {
+    const shape = SHAPES[piece.shapeIdx];
+    return rotateCells(shape.cells, piece.rot).map(([dx, dy]) => ({
+      c: piece.c + dx,
+      r: piece.r + dy,
+      id: shape.id
+    }));
+  }
+
+  function fits(grid, piece) {
+    for (const cell of getPieceCells(piece)) {
+      if (cell.c < 0 || cell.c >= COLS || cell.r >= ROWS) return false;
+      if (cell.r >= 0 && grid[cell.r * COLS + cell.c] !== 0) return false;
+    }
+    return true;
+  }
+
+  function drawFromBag(state) {
+    if (!state.bag.length) {
+      const next = refillBag(state.rngState);
+      state.bag = next.bag;
+      state.rngState = next.rngState;
+    }
+    return state.bag.pop();
+  }
+
+  function spawnPiece(shapeIdx) {
+    return { shapeIdx, c: Math.floor(COLS / 2) - 1, r: 1, rot: 0 };
+  }
+
+  function createGame(options = {}) {
+    const mode = ['zen', 'arcade', 'daily'].includes(options.mode) ? options.mode : 'arcade';
+    const seed = options.seed
+      ? String(options.seed)
+      : (mode === 'daily' ? todaySeed() : `M${Math.floor(Math.random() * 1e9).toString(36)}`);
+    const state = {
+      mode,
+      seed,
+      targetScore: Number(options.targetScore) > 0 ? Math.floor(Number(options.targetScore)) : 0,
+      cols: COLS,
+      rows: ROWS,
+      grid: new Array(COLS * ROWS).fill(0),
+      rngState: hashSeed(seed),
+      bag: [],
+      active: null,
+      nextShapeIdx: 0,
+      holdShapeIdx: -1,
+      holdUsed: false,
+      score: 0,
+      lines: 0,
+      level: 1,
+      combo: 0,
+      maxCombo: 0,
+      pieces: 0,
+      dropTimer: 0,
+      status: 'playing'
+    };
+    state.active = spawnPiece(drawFromBag(state));
+    state.nextShapeIdx = drawFromBag(state);
+    return state;
+  }
+
+  function moveHorizontal(state, dc) {
+    if (state.status !== 'playing' || !state.active) return false;
+    const cand = { ...state.active, c: state.active.c + dc };
+    if (!fits(state.grid, cand)) return false;
+    state.active = cand;
+    return true;
+  }
+
+  function rotate(state, dir = 1) {
+    if (state.status !== 'playing' || !state.active) return false;
+    const shape = SHAPES[state.active.shapeIdx];
+    if (shape.name === 'dot' || shape.name === 'square' || shape.name === 'plus') return true;
+    const nextRot = (state.active.rot + dir + 4) % 4;
+    const kicks = [[0, 0], [-1, 0], [1, 0], [-2, 0], [2, 0], [0, -1]];
+    for (const [dc, dr] of kicks) {
+      const cand = { ...state.active, c: state.active.c + dc, r: state.active.r + dr, rot: nextRot };
+      if (fits(state.grid, cand)) {
+        state.active = cand;
+        return true;
       }
     }
-    if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+    return false;
+  }
+
+  function hold(state) {
+    if (state.status !== 'playing' || !state.active || state.holdUsed) return false;
+    const curIdx = state.active.shapeIdx;
+    if (state.holdShapeIdx < 0) {
+      state.holdShapeIdx = curIdx;
+      state.active = spawnPiece(state.nextShapeIdx);
+      state.nextShapeIdx = drawFromBag(state);
+    } else {
+      const swap = state.holdShapeIdx;
+      state.holdShapeIdx = curIdx;
+      state.active = spawnPiece(swap);
+    }
+    state.holdUsed = true;
+    if (!fits(state.grid, state.active)) {
+      state.status = 'gameover';
+      state.active = null;
+    }
+    return true;
+  }
+
+  function getGhostCells(state) {
+    if (!state.active) return [];
+    let ghost = { ...state.active };
+    while (fits(state.grid, { ...ghost, r: ghost.r + 1 })) {
+      ghost.r += 1;
+    }
+    return getPieceCells(ghost);
+  }
+
+  function lockPiece(state) {
+    for (const cell of getPieceCells(state.active)) {
+      if (cell.r >= 0 && cell.r < ROWS) {
+        state.grid[cell.r * COLS + cell.c] = cell.id;
+      }
+    }
+
+    // Clear completed rows
+    let cleared = 0;
+    for (let r = ROWS - 1; r >= 0; r--) {
+      let full = true;
+      for (let c = 0; c < COLS; c++) {
+        if (state.grid[r * COLS + c] === 0) { full = false; break; }
+      }
+      if (full) {
+        cleared++;
+        for (let rr = r; rr > 0; rr--) {
+          for (let c = 0; c < COLS; c++) {
+            state.grid[rr * COLS + c] = state.grid[(rr - 1) * COLS + c];
+          }
+        }
+        for (let c = 0; c < COLS; c++) state.grid[c] = 0;
+        r++; // re-check shifted row
+      }
+    }
+
+    let allClear = false;
+    let scoreGain = 10;
+    if (cleared > 0) {
+      state.combo += 1;
+      if (state.combo > state.maxCombo) state.maxCombo = state.combo;
+      const base = [0, 100, 260, 480, 800, 1200][Math.min(5, cleared)];
+      scoreGain += base * state.level + (state.combo - 1) * 60;
+      if (state.grid.every(v => v === 0)) {
+        allClear = true;
+        scoreGain += 1200;
+      }
+    } else {
+      state.combo = 0;
+    }
+
+    state.pieces += 1;
+    state.lines += cleared;
+    state.score += scoreGain;
+    state.level = Math.min(12, 1 + Math.floor(state.lines / 10));
+    state.holdUsed = false;
+    state.dropTimer = 0;
+
+    const next = spawnPiece(state.nextShapeIdx);
+    state.nextShapeIdx = drawFromBag(state);
+    if (!fits(state.grid, next)) {
+      state.active = null;
+      state.status = 'gameover';
+    } else {
+      state.active = next;
+    }
+    return { locked: true, cleared, allClear, scoreGain, gameOver: state.status === 'gameover' };
+  }
+
+  function softDrop(state) {
+    if (state.status !== 'playing' || !state.active) return { locked: false };
+    const cand = { ...state.active, r: state.active.r + 1 };
+    if (fits(state.grid, cand)) {
+      state.active = cand;
+      return { locked: false, moved: true };
+    }
+    return lockPiece(state);
+  }
+
+  function hardDrop(state) {
+    if (state.status !== 'playing' || !state.active) return { locked: false };
+    while (fits(state.grid, { ...state.active, r: state.active.r + 1 })) {
+      state.active = { ...state.active, r: state.active.r + 1 };
+    }
+    return lockPiece(state);
+  }
+
+  function stepGravity(state, dt) {
+    if (state.status !== 'playing' || state.mode === 'zen') return { locked: false };
+    const interval = Math.max(0.18, 0.85 - (state.level - 1) * 0.06);
+    state.dropTimer += dt;
+    if (state.dropTimer >= interval) {
+      state.dropTimer -= interval;
+      return softDrop(state);
+    }
+    return { locked: false };
+  }
+
+  const api = {
+    COLS,
+    ROWS,
+    SHAPES,
+    hashSeed,
+    todaySeed,
+    getPieceCells,
+    getGhostCells,
+    createGame,
+    moveHorizontal,
+    rotate,
+    hold,
+    softDrop,
+    hardDrop,
+    stepGravity
+  };
+
+  if (typeof module !== 'undefined' && module.exports) {
+    module.exports = api;
+  }
+  root.MonoDropEngine = api;
+})(typeof globalThis !== 'undefined' ? globalThis : window);
+</script>
+<script>
+'use strict';
+
+(function (root) {
+  let ctx = null;
+  let muted = false;
+
+  function ensureContext() {
+    if (muted) return null;
+    const AudioCtx = root.AudioContext || root.webkitAudioContext;
+    if (!AudioCtx) return null;
+    if (!ctx) { try { ctx = new AudioCtx(); } catch { return null; } }
+    if (ctx.state === 'suspended') ctx.resume().catch(() => {});
+    return ctx;
+  }
+
+  function tone(freq, duration, type = 'triangle', gainPeak = 0.045, slideTo = null) {
+    const c = ensureContext();
+    if (!c) return;
+    const now = c.currentTime;
+    const osc = c.createOscillator();
+    const gain = c.createGain();
+    osc.type = type;
+    osc.frequency.setValueAtTime(freq, now);
+    if (slideTo) osc.frequency.exponentialRampToValueAtTime(Math.max(40, slideTo), now + duration);
+    gain.gain.setValueAtTime(0.0001, now);
+    gain.gain.linearRampToValueAtTime(gainPeak, now + 0.006);
+    gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+    osc.connect(gain);
+    gain.connect(c.destination);
+    osc.start(now);
+    osc.stop(now + duration + 0.01);
+  }
+
+  const audio = {
+    isMuted: () => muted,
+    setMuted(val) {
+      muted = Boolean(val);
+      if (muted && ctx && ctx.state === 'running') { try { ctx.suspend().catch(() => {}); } catch {} }
+    },
+    release() {
+      if (!ctx) return;
+      const target = ctx;
+      ctx = null;
       try {
-        await navigator.clipboard.writeText(summary);
-        showToast(t.shareCopied);
-        return;
+        if (typeof target.close === 'function') target.close().catch(() => {});
+        else if (typeof target.suspend === 'function') target.suspend().catch(() => {});
       } catch {}
+    },
+    move() { tone(240, 0.03, 'triangle', 0.03); },
+    rotate() { tone(360, 0.04, 'triangle', 0.038, 430); },
+    drop() { tone(165, 0.06, 'sine', 0.05, 110); },
+    clear(lines) {
+      const base = 440 + Math.min(4, lines) * 60;
+      tone(base, 0.08, 'square', 0.045);
+      setTimeout(() => tone(base * 1.25, 0.1, 'square', 0.045), 65);
+    },
+    gameOver() {
+      tone(280, 0.14, 'sawtooth', 0.055, 160);
+      setTimeout(() => tone(150, 0.2, 'sawtooth', 0.055, 80), 120);
+    }
+  };
+
+  if (typeof root.addEventListener === 'function') {
+    root.addEventListener('pagehide', () => audio.release());
+  }
+
+  root.MonoDropAudio = audio;
+})(typeof globalThis !== 'undefined' ? globalThis : window);
+</script>
+<script>
+'use strict';
+
+(() => {
+  const Engine = globalThis.MonoDropEngine;
+  const AudioFx = globalThis.MonoDropAudio;
+  const el = id => document.getElementById(id);
+
+  const STORAGE = {
+    lang: 'mono-drop.language',
+    theme: 'mono-drop.theme',
+    muted: 'mono-drop.muted',
+    bestPrefix: 'mono-drop.best.',
+    recent: 'mono-drop.recent'
+  };
+
+  const language = el('language');
+  const dialog = document.querySelector('dialog');
+  const toast = el('toast');
+  let toastTimer = 0;
+
+  function showToast(message, durationMs = 1800) {
+    if (!toast) return;
+    clearTimeout(toastTimer);
+    toast.textContent = String(message ?? '');
+    if (typeof toast.showPopover === 'function') {
+      try { if (toast.matches(':popover-open')) toast.hidePopover(); } catch {}
+      try { toast.showPopover(); } catch {}
+    }
+    toast.classList.add('show');
+    toastTimer = setTimeout(() => {
+      toast.classList.remove('show');
+      if (typeof toast.hidePopover === 'function') {
+        try { if (toast.matches(':popover-open')) toast.hidePopover(); } catch {}
+      }
+    }, durationMs);
+  }
+
+  let choice = matchLanguage(new URLSearchParams(location.search).get('lang'));
+  try { choice ||= matchLanguage(localStorage.getItem(STORAGE.lang)); } catch {}
+  el('version').textContent = RELEASE;
+  language.add(new Option('', 'auto'));
+  for (const [code, text] of Object.entries(messages)) {
+    language.add(new Option(text.name, code));
+  }
+
+  function currentT() {
+    const code = choice || detectLanguage(navigator.languages, navigator.language);
+    return { code, t: messages[code] || messages.en };
+  }
+  function readStore(key, fallback = '') {
+    try { const v = localStorage.getItem(key); return v === null ? fallback : v; } catch { return fallback; }
+  }
+  function writeStore(key, val) { try { localStorage.setItem(key, String(val)); } catch {} }
+
+  let theme = readStore(STORAGE.theme, 'geo') === 'lcd' ? 'lcd' : 'geo';
+  let muted = readStore(STORAGE.muted, '0') === '1';
+  AudioFx.setMuted(muted);
+
+  function bestKey(mode, seed) { return STORAGE.bestPrefix + (mode === 'daily' ? 'daily.' + seed : mode); }
+  function getBest(mode, seed) { return Math.max(0, parseInt(readStore(bestKey(mode, seed), '0'), 10) || 0); }
+  function saveBest(mode, seed, score) {
+    if (score > getBest(mode, seed)) { writeStore(bestKey(mode, seed), score); return true; }
+    return false;
+  }
+  function getRecentRuns() {
+    try { const arr = JSON.parse(readStore(STORAGE.recent, '[]')); return Array.isArray(arr) ? arr.slice(0, 5) : []; } catch { return []; }
+  }
+  function logRun(entry) {
+    const list = getRecentRuns();
+    list.unshift(entry);
+    try { localStorage.setItem(STORAGE.recent, JSON.stringify(list.slice(0, 5))); } catch {}
+  }
+
+  const urlParams = new URLSearchParams(location.search);
+  const paramMode = ['zen', 'arcade', 'daily'].includes(urlParams.get('mode')) ? urlParams.get('mode') : 'arcade';
+  const paramSeed = urlParams.get('seed') || '';
+  const paramTarget = Math.max(0, parseInt(urlParams.get('target') || '0', 10) || 0);
+
+  let state = Engine.createGame({
+    mode: paramSeed ? 'daily' : paramMode,
+    seed: paramSeed || undefined,
+    targetScore: paramTarget
+  });
+  let isNewBest = false;
+
+  globalThis.webAppCanReload = () => state.pieces === 0 || state.status === 'gameover';
+
+  function applyTheme() {
+    document.body.dataset.theme = theme;
+    el('themeToggle').textContent = theme === 'lcd' ? 'LCD' : 'GEO';
+    const metaTheme = document.querySelector('meta[name="theme-color"]');
+    if (metaTheme) metaTheme.setAttribute('content', theme === 'lcd' ? '#d9dfc9' : '#f5f3ec');
+  }
+  function applyMuteUI() {
+    el('muteBtn').setAttribute('aria-pressed', String(muted));
+    el('iconSoundOn').hidden = muted;
+    el('iconSoundOff').hidden = !muted;
+  }
+
+  function renderRecentRuns() {
+    const { t } = currentT();
+    const listEl = el('recentList');
+    const emptyEl = el('recentEmpty');
+    const runs = getRecentRuns();
+    listEl.textContent = '';
+    emptyEl.hidden = runs.length > 0;
+    for (const r of runs) {
+      const li = document.createElement('li');
+      const left = document.createElement('span');
+      left.className = 'recent-tag';
+      left.textContent = t[r.mode] || r.mode;
+      const right = document.createElement('strong');
+      right.className = 'num';
+      right.dir = 'ltr';
+      right.textContent = `${r.score} · L${r.lines}`;
+      li.append(left, right);
+      listEl.append(li);
+    }
+  }
+
+  function getColors() {
+    if (theme === 'lcd') {
+      return {
+        bg: '#b4c096', grid: 'rgba(30,39,27,0.10)', ghost: 'rgba(30,39,27,0.24)',
+        fills: ['#1e271b', '#1e271b', '#1e271b', '#1e271b', '#1e271b', '#1e271b', '#1e271b', '#1e271b'],
+        inner: '#b4c096'
+      };
+    }
+    return {
+      bg: '#1c2023', grid: 'rgba(245,243,236,0.08)', ghost: 'rgba(245,243,236,0.20)',
+      fills: ['#e8e6dc', '#49a078', '#5c7fa3', '#d99b26', '#c96b59', '#8b6e99', '#d9534f', '#68c39f'],
+      inner: '#1c2023'
+    };
+  }
+
+  function drawMiniShape(canvasEl, shapeIdx) {
+    if (!canvasEl) return;
+    const c = canvasEl.getContext('2d');
+    const pal = getColors();
+    c.fillStyle = pal.bg;
+    c.fillRect(0, 0, canvasEl.width, canvasEl.height);
+    if (shapeIdx < 0 || !Engine.SHAPES[shapeIdx]) return;
+    const shape = Engine.SHAPES[shapeIdx];
+    const xs = shape.cells.map(p => p[0]);
+    const ys = shape.cells.map(p => p[1]);
+    const minX = Math.min(...xs), maxX = Math.max(...xs);
+    const minY = Math.min(...ys), maxY = Math.max(...ys);
+    const cols = maxX - minX + 1;
+    const rows = maxY - minY + 1;
+    const sz = Math.min(Math.floor((canvasEl.width - 8) / cols), Math.floor((canvasEl.height - 6) / rows), 14);
+    const ox = Math.floor((canvasEl.width - cols * sz) / 2);
+    const oy = Math.floor((canvasEl.height - rows * sz) / 2);
+    c.fillStyle = pal.fills[(shape.id - 1) % pal.fills.length];
+    for (const [x, y] of shape.cells) {
+      c.fillRect(ox + (x - minX) * sz + 1, oy + (y - minY) * sz + 1, sz - 2, sz - 2);
+    }
+  }
+
+  const canvas = el('board');
+  const ctx = canvas.getContext('2d');
+
+  function drawCell(c, col, row, sz, id, pal, isGhost = false) {
+    const x = col * sz + 2;
+    const y = row * sz + 2;
+    const s = sz - 4;
+    if (isGhost) {
+      c.strokeStyle = pal.ghost;
+      c.lineWidth = 2;
+      c.strokeRect(x + 1, y + 1, s - 2, s - 2);
+      return;
+    }
+    c.fillStyle = pal.fills[(id - 1) % pal.fills.length];
+    c.fillRect(x, y, s, s);
+    c.strokeStyle = pal.inner;
+    c.lineWidth = 1.5;
+    c.strokeRect(x + 3, y + 3, s - 6, s - 6);
+  }
+
+  function renderBoard() {
+    const w = canvas.width;
+    const h = canvas.height;
+    const sz = w / Engine.COLS;
+    const pal = getColors();
+
+    ctx.fillStyle = pal.bg;
+    ctx.fillRect(0, 0, w, h);
+
+    ctx.strokeStyle = pal.grid;
+    ctx.lineWidth = 1;
+    for (let col = 1; col < Engine.COLS; col++) {
+      ctx.beginPath(); ctx.moveTo(col * sz, 0); ctx.lineTo(col * sz, h); ctx.stroke();
+    }
+    for (let row = 1; row < Engine.ROWS; row++) {
+      ctx.beginPath(); ctx.moveTo(0, row * sz); ctx.lineTo(w, row * sz); ctx.stroke();
+    }
+
+    for (let r = 0; r < Engine.ROWS; r++) {
+      for (let c = 0; c < Engine.COLS; c++) {
+        const id = state.grid[r * Engine.COLS + c];
+        if (id > 0) drawCell(ctx, c, r, sz, id, pal);
+      }
+    }
+
+    if (state.active) {
+      for (const g of Engine.getGhostCells(state)) {
+        if (g.r >= 0) drawCell(ctx, g.c, g.r, sz, g.id, pal, true);
+      }
+      for (const a of Engine.getPieceCells(state.active)) {
+        if (a.r >= 0) drawCell(ctx, a.c, a.r, sz, a.id, pal);
+      }
+    }
+
+    drawMiniShape(el('nextCanvas'), state.nextShapeIdx);
+    drawMiniShape(el('mNextCanvas'), state.nextShapeIdx);
+    drawMiniShape(el('holdCanvas'), state.holdShapeIdx);
+    drawMiniShape(el('mHoldCanvas'), state.holdShapeIdx);
+  }
+
+  function syncUI() {
+    const { t } = currentT();
+    const best = Math.max(state.score, getBest(state.mode, state.seed));
+
+    el('scoreVal').textContent = String(state.score);
+    el('bestVal').textContent = String(best);
+    el('linesVal').textContent = String(state.lines);
+    el('levelBadge').textContent = `LV ${state.level}`;
+
+    el('mScoreVal').textContent = String(state.score);
+    el('mLinesVal').textContent = String(state.lines);
+
+    for (const [id, m] of [['modeArcade', 'arcade'], ['modeZen', 'zen'], ['modeDaily', 'daily']]) {
+      const active = state.mode === m;
+      el(id).classList.toggle('active', active);
+      el(id).setAttribute('aria-pressed', String(active));
+    }
+    el('seedTag').textContent = state.seed;
+
+    const banner = el('challengeBanner');
+    if (state.targetScore > 0) {
+      banner.hidden = false;
+      el('challengeTargetVal').textContent = String(state.targetScore);
+    } else {
+      banner.hidden = true;
+    }
+
+    const pauseDisabled = state.mode === 'zen' || state.status === 'gameover';
+    el('pauseBtn').disabled = pauseDisabled;
+    el('pauseBtn').textContent = state.status === 'paused' ? t.resume : t.pause;
+    el('mPauseBtn').disabled = pauseDisabled;
+    el('btnHold').disabled = state.holdUsed || state.status !== 'playing';
+
+    el('stageOverlay').hidden = state.status === 'playing';
+    el('panelPaused').hidden = state.status !== 'paused';
+    el('panelGameOver').hidden = state.status !== 'gameover';
+
+    if (state.status === 'gameover') {
+      el('newBestBadge').hidden = !isNewBest;
+      el('finalScoreVal').textContent = String(state.score);
+      el('finalLinesVal').textContent = String(state.lines);
+      el('finalComboVal').textContent = `×${Math.max(1, state.maxCombo)}`;
+      el('finalLevelVal').textContent = String(state.level);
+      const out = el('targetOutcome');
+      if (state.targetScore > 0) {
+        out.hidden = false;
+        out.textContent = state.score >= state.targetScore ? (t.targetBeaten || 'Target beaten!') : (t.targetMissed || 'Below target — try again');
+      } else {
+        out.hidden = true;
+      }
+    }
+    renderBoard();
+  }
+
+  function translate() {
+    const { code, t } = currentT();
+    document.documentElement.lang = code;
+    document.documentElement.dir = code === 'ar' ? 'rtl' : 'ltr';
+    document.title = t.appTitle || 'Mono Drop';
+    language.options[0].textContent = t.auto;
+    language.value = choice || 'auto';
+    for (const id of ['language', 'help', 'close']) {
+      if (el(id) && t[id]) el(id).setAttribute('aria-label', t[id]);
+    }
+    for (const node of document.querySelectorAll('[data-text]')) {
+      const key = node.dataset.text;
+      if (t[key] !== undefined) node.textContent = t[key];
+    }
+    const moreApps = el('moreApps');
+    if (moreApps) moreApps.setAttribute('aria-label', t.moreAppsAria);
+    const fb = el('feedback');
+    if (fb) {
+      const ver = typeof RELEASE === 'string' ? RELEASE : '';
+      const params = new URLSearchParams({ app: 'mono-drop', v: ver, lang: code });
+      fb.setAttribute('href', 'https://peterkuo.github.io/webApps/feedback/?' + params.toString());
+    }
+    renderRecentRuns();
+    syncUI();
+  }
+
+  language.onchange = () => {
+    choice = matchLanguage(language.value);
+    try {
+      if (choice) localStorage.setItem(STORAGE.lang, choice);
+      else localStorage.removeItem(STORAGE.lang);
+    } catch {}
+    if (location.protocol !== 'file:') {
+      const url = new URL(location.href);
+      url.searchParams.delete('lang');
+      history.replaceState(null, '', url);
+    }
+    translate();
+  };
+  window.addEventListener('languagechange', () => { if (!choice) translate(); });
+
+  function onLocked(res) {
+    if (!res || !res.locked) return;
+    if (res.cleared > 0) AudioFx.clear(res.cleared);
+    else AudioFx.drop();
+    if (state.score > getBest(state.mode, state.seed)) {
+      isNewBest = saveBest(state.mode, state.seed, state.score) || isNewBest;
+    }
+    if (res.gameOver) {
+      AudioFx.gameOver();
+      logRun({ mode: state.mode, score: state.score, lines: state.lines, seed: state.seed });
+      renderRecentRuns();
+    }
+    syncUI();
+  }
+
+  function handleRestart(modeOverride = null) {
+    const mode = modeOverride || state.mode;
+    const seed = mode === 'daily' ? (paramSeed || Engine.todaySeed()) : undefined;
+    isNewBest = false;
+    state = Engine.createGame({ mode, seed, targetScore: mode === 'daily' ? paramTarget : 0 });
+    syncUI();
+  }
+
+  function handlePauseToggle() {
+    if (state.mode === 'zen' || state.status === 'gameover') return;
+    state.status = state.status === 'paused' ? 'playing' : 'paused';
+    syncUI();
+  }
+
+  async function handleShare() {
+    const { t } = currentT();
+    const displayScore = state.score > 0 ? state.score : getBest(state.mode, state.seed);
+    let url = '';
+    if (/^https?:$/.test(location.protocol)) {
+      const u = new URL(location.origin + location.pathname);
+      u.searchParams.set('mode', state.mode);
+      u.searchParams.set('seed', state.seed);
+      if (displayScore > 0) u.searchParams.set('target', String(displayScore));
+      url = u.toString();
+    }
+    const title = t.appTitle || 'Mono Drop';
+    const text = displayScore > 0
+      ? `${title} (${t[state.mode] || state.mode}) — ${t.score}: ${displayScore} · ${t.lines}: ${state.lines}`
+      : `${title} — 8×16 Polyomino`;
+    const summary = url ? `${text}\n${url}` : text;
+    if (typeof navigator.share === 'function') {
+      try { await navigator.share(url ? { title, text, url } : { title, text }); return; } catch (err) { if (err?.name === 'AbortError') return; }
+    }
+    if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+      try { await navigator.clipboard.writeText(summary); showToast(t.shareCopied); return; } catch {}
     }
     try {
       const area = document.createElement('textarea');
@@ -914,20 +2451,75 @@ if (shareBtn) {
       const ok = document.execCommand('copy');
       area.remove();
       showToast(ok ? t.shareCopied : t.shareFailed);
-    } catch {
-      showToast(t.shareFailed);
-    }
-  };
-}
-translate();
+    } catch { showToast(t.shareFailed); }
+  }
 
-// Replace this demo with the actual tool.
-let count = 0;
-globalThis.webAppCanReload = () => count === 0;
-const show = n => { count = n; el('value').textContent = String(n); };
-el('add').onclick = () => show(count + 1);
-el('subtract').onclick = () => show(count - 1);
-el('reset').onclick = () => show(0);
+  el('help').onclick = () => { if (state.mode !== 'zen' && state.status === 'playing') { state.status = 'paused'; syncUI(); } dialog.showModal(); };
+  el('themeToggle').onclick = () => { theme = theme === 'geo' ? 'lcd' : 'geo'; writeStore(STORAGE.theme, theme); applyTheme(); renderBoard(); };
+  el('muteBtn').onclick = () => { muted = !muted; AudioFx.setMuted(muted); writeStore(STORAGE.muted, muted ? '1' : '0'); applyMuteUI(); };
+  el('modeArcade').onclick = () => handleRestart('arcade');
+  el('modeZen').onclick = () => handleRestart('zen');
+  el('modeDaily').onclick = () => handleRestart('daily');
+  el('pauseBtn').onclick = () => handlePauseToggle();
+  el('mPauseBtn').onclick = () => handlePauseToggle();
+  el('resumeBtn').onclick = () => handlePauseToggle();
+  el('restartBtn').onclick = () => handleRestart();
+  el('overlayRestartBtn').onclick = () => handleRestart();
+  el('retryBtn').onclick = () => handleRestart();
+  el('share').onclick = () => handleShare();
+  el('overlayShareBtn').onclick = () => handleShare();
+
+  function handleHoldAction() {
+    if (!Engine.hold(state)) return;
+    if (state.status === 'gameover') {
+      isNewBest = saveBest(state.mode, state.seed, state.score) || isNewBest;
+      AudioFx.gameOver();
+      logRun({ mode: state.mode, score: state.score, lines: state.lines, seed: state.seed });
+      renderRecentRuns();
+    } else {
+      AudioFx.rotate();
+    }
+    syncUI();
+  }
+
+  el('btnLeft').onclick = () => { if (Engine.moveHorizontal(state, -1)) { AudioFx.move(); renderBoard(); } };
+  el('btnRight').onclick = () => { if (Engine.moveHorizontal(state, 1)) { AudioFx.move(); renderBoard(); } };
+  el('btnRotate').onclick = () => { if (Engine.rotate(state, 1)) { AudioFx.rotate(); renderBoard(); } };
+  el('btnHold').onclick = () => handleHoldAction();
+  el('btnDrop').onclick = () => { onLocked(Engine.hardDrop(state)); };
+
+  window.addEventListener('keydown', e => {
+    if (dialog.open) return;
+    if (e.target && ['INPUT', 'SELECT', 'TEXTAREA'].includes(e.target.tagName)) return;
+    if (e.key === 'ArrowLeft' || e.key === 'a' || e.key === 'A') { e.preventDefault(); if (Engine.moveHorizontal(state, -1)) { AudioFx.move(); renderBoard(); } }
+    else if (e.key === 'ArrowRight' || e.key === 'd' || e.key === 'D') { e.preventDefault(); if (Engine.moveHorizontal(state, 1)) { AudioFx.move(); renderBoard(); } }
+    else if (e.key === 'ArrowUp' || e.key === 'w' || e.key === 'W' || e.key === 'x' || e.key === 'X') { e.preventDefault(); if (Engine.rotate(state, 1)) { AudioFx.rotate(); renderBoard(); } }
+    else if (e.key === 'ArrowDown' || e.key === 's' || e.key === 'S') { e.preventDefault(); const r = Engine.softDrop(state); if (r.locked) onLocked(r); else if (r.moved) renderBoard(); }
+    else if (e.key === 'c' || e.key === 'C' || e.key === 'Shift') { e.preventDefault(); handleHoldAction(); }
+    else if (e.key === ' ') { e.preventDefault(); if (state.status === 'gameover') handleRestart(); else onLocked(Engine.hardDrop(state)); }
+    else if (e.key === 'p' || e.key === 'P' || e.key === 'Escape') { e.preventDefault(); handlePauseToggle(); }
+    else if (e.key === 'm' || e.key === 'M') { el('muteBtn').click(); }
+  });
+
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden && state.mode !== 'zen' && state.status === 'playing') { state.status = 'paused'; syncUI(); }
+  });
+
+  let lastTs = performance.now();
+  function tick(now) {
+    const dt = Math.min(0.1, Math.max(0, (now - lastTs) / 1000));
+    lastTs = now;
+    const res = Engine.stepGravity(state, dt);
+    if (res.locked) onLocked(res);
+    else if (res.moved) renderBoard();
+    requestAnimationFrame(tick);
+  }
+
+  applyTheme();
+  applyMuteUI();
+  translate();
+  requestAnimationFrame(tick);
+})();
 </script>
 </body>
 </html>

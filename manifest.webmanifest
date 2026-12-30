@@ -1,6 +1,6 @@
 {
-  "name": "mono-drop",
-  "short_name": "mono-drop",
+  "name": "Mono Drop",
+  "short_name": "Mono Drop",
   "lang": "en",
   "start_url": "./",
   "scope": "./",
