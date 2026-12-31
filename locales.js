@@ -35,7 +35,8 @@ const messages = {
     "checking": "Checking…",
     "latest": "Already up to date.",
     "updated": "Update saved. It will apply next time you open the app.",
-    "updateFailed": "Update failed. Try again when online."
+    "updateFailed": "Update failed. Try again when online.",
+    "shareApp": "Share this app"
   },
   "zh-TW": {
     "name": "繁體中文",
@@ -71,7 +72,8 @@ const messages = {
     "checking": "檢查中…",
     "latest": "已是最新版。",
     "updated": "新版已下載，下次開啟時生效。",
-    "updateFailed": "更新失敗，請確認連線後再試。"
+    "updateFailed": "更新失敗，請確認連線後再試。",
+    "shareApp": "分享這個 App"
   },
   "zh-CN": {
     "name": "简体中文",
@@ -107,7 +109,8 @@ const messages = {
     "checking": "检查中…",
     "latest": "已是最新版。",
     "updated": "新版已下载，下次打开时生效。",
-    "updateFailed": "更新失败，请检查网络后重试。"
+    "updateFailed": "更新失败，请检查网络后重试。",
+    "shareApp": "分享这个 App"
   },
   "ja": {
     "name": "日本語",
@@ -143,7 +146,8 @@ const messages = {
     "checking": "確認中…",
     "latest": "最新のバージョンです。",
     "updated": "次回起動時に新しいバージョンが適用されます。",
-    "updateFailed": "更新できませんでした。接続を確認して再試行してください。"
+    "updateFailed": "更新できませんでした。接続を確認して再試行してください。",
+    "shareApp": "このアプリを共有"
   },
   "ko": {
     "name": "한국어",
@@ -179,7 +183,8 @@ const messages = {
     "checking": "확인 중…",
     "latest": "최신 버전입니다.",
     "updated": "새 버전은 다음에 열 때 적용됩니다.",
-    "updateFailed": "업데이트에 실패했습니다. 연결을 확인하고 다시 시도하세요."
+    "updateFailed": "업데이트에 실패했습니다. 연결을 확인하고 다시 시도하세요.",
+    "shareApp": "이 앱 공유하기"
   },
   "es": {
     "name": "Español",
@@ -215,7 +220,8 @@ const messages = {
     "checking": "Buscando…",
     "latest": "Ya tienes la última versión.",
     "updated": "La actualización se aplicará la próxima vez que abras la aplicación.",
-    "updateFailed": "No se pudo actualizar. Comprueba la conexión y vuelve a intentarlo."
+    "updateFailed": "No se pudo actualizar. Comprueba la conexión y vuelve a intentarlo.",
+    "shareApp": "Compartir esta app"
   },
   "pt": {
     "name": "Português",
@@ -251,7 +257,8 @@ const messages = {
     "checking": "Verificando…",
     "latest": "Você já tem a versão mais recente.",
     "updated": "A nova versão será aplicada na próxima vez que abrir o app.",
-    "updateFailed": "Falha ao atualizar. Confira a conexão e tente novamente."
+    "updateFailed": "Falha ao atualizar. Confira a conexão e tente novamente.",
+    "shareApp": "Compartilhar este app"
   },
   "fr": {
     "name": "Français",
@@ -287,7 +294,8 @@ const messages = {
     "checking": "Vérification…",
     "latest": "La version est à jour.",
     "updated": "La mise à jour s’appliquera à la prochaine ouverture.",
-    "updateFailed": "Échec de la mise à jour. Vérifiez la connexion et réessayez."
+    "updateFailed": "Échec de la mise à jour. Vérifiez la connexion et réessayez.",
+    "shareApp": "Partager cette app"
   },
   "de": {
     "name": "Deutsch",
@@ -323,7 +331,8 @@ const messages = {
     "checking": "Suche läuft…",
     "latest": "Die Version ist aktuell.",
     "updated": "Das Update wird beim nächsten Öffnen wirksam.",
-    "updateFailed": "Update fehlgeschlagen. Prüfe die Verbindung und versuche es erneut."
+    "updateFailed": "Update fehlgeschlagen. Prüfe die Verbindung und versuche es erneut.",
+    "shareApp": "Diese App teilen"
   },
   "it": {
     "name": "Italiano",
@@ -359,7 +368,8 @@ const messages = {
     "checking": "Verifica in corso…",
     "latest": "Hai già la versione più recente.",
     "updated": "L’aggiornamento sarà applicato alla prossima apertura.",
-    "updateFailed": "Aggiornamento non riuscito. Verifica la connessione e riprova."
+    "updateFailed": "Aggiornamento non riuscito. Verifica la connessione e riprova.",
+    "shareApp": "Condividi questa app"
   },
   "ru": {
     "name": "Русский",
@@ -395,7 +405,8 @@ const messages = {
     "checking": "Проверка…",
     "latest": "У вас последняя версия.",
     "updated": "Новая версия будет доступна при следующем запуске.",
-    "updateFailed": "Не удалось обновить. Проверьте подключение и повторите попытку."
+    "updateFailed": "Не удалось обновить. Проверьте подключение и повторите попытку.",
+    "shareApp": "Поделиться приложением"
   },
   "tr": {
     "name": "Türkçe",
@@ -431,7 +442,8 @@ const messages = {
     "checking": "Kontrol ediliyor…",
     "latest": "Sürüm güncel.",
     "updated": "Güncelleme bir sonraki açılışta uygulanacak.",
-    "updateFailed": "Güncelleme başarısız. Bağlantıyı kontrol edip tekrar deneyin."
+    "updateFailed": "Güncelleme başarısız. Bağlantıyı kontrol edip tekrar deneyin.",
+    "shareApp": "Bu uygulamayı paylaş"
   },
   "ar": {
     "name": "العربية",
@@ -467,7 +479,8 @@ const messages = {
     "checking": "جارٍ التحقّق…",
     "latest": "لديك أحدث إصدار.",
     "updated": "سيُطبَّق التحديث عند فتح التطبيق في المرة القادمة.",
-    "updateFailed": "تعذّر التحديث. تحقّق من الاتصال وحاول مجددًا."
+    "updateFailed": "تعذّر التحديث. تحقّق من الاتصال وحاول مجددًا.",
+    "shareApp": "شارك هذا التطبيق"
   },
   "hi": {
     "name": "हिन्दी",
@@ -503,7 +516,8 @@ const messages = {
     "checking": "जाँच जारी है…",
     "latest": "आपके पास नवीनतम संस्करण है।",
     "updated": "अगली बार ऐप खोलने पर नया संस्करण लागू होगा।",
-    "updateFailed": "अपडेट नहीं हुआ। कनेक्शन जाँचकर फिर प्रयास करें।"
+    "updateFailed": "अपडेट नहीं हुआ। कनेक्शन जाँचकर फिर प्रयास करें।",
+    "shareApp": "यह ऐप शेयर करें"
   },
   "bn": {
     "name": "বাংলা",
@@ -539,7 +553,8 @@ const messages = {
     "checking": "যাচাই চলছে…",
     "latest": "আপনার কাছে সর্বশেষ সংস্করণ আছে।",
     "updated": "পরের বার অ্যাপ খুললে নতুন সংস্করণ চালু হবে।",
-    "updateFailed": "আপডেট হয়নি। সংযোগ দেখে আবার চেষ্টা করুন।"
+    "updateFailed": "আপডেট হয়নি। সংযোগ দেখে আবার চেষ্টা করুন।",
+    "shareApp": "এই অ্যাপটি শেয়ার করুন"
   },
   "id": {
     "name": "Bahasa Indonesia",
@@ -575,7 +590,8 @@ const messages = {
     "checking": "Memeriksa…",
     "latest": "Versi sudah terbaru.",
     "updated": "Pembaruan akan diterapkan saat aplikasi dibuka kembali.",
-    "updateFailed": "Pembaruan gagal. Periksa koneksi dan coba lagi."
+    "updateFailed": "Pembaruan gagal. Periksa koneksi dan coba lagi.",
+    "shareApp": "Bagikan aplikasi ini"
   },
   "vi": {
     "name": "Tiếng Việt",
@@ -611,7 +627,8 @@ const messages = {
     "checking": "Đang kiểm tra…",
     "latest": "Bạn đang dùng phiên bản mới nhất.",
     "updated": "Bản cập nhật sẽ có hiệu lực khi mở ứng dụng lần tới.",
-    "updateFailed": "Không thể cập nhật. Hãy kiểm tra kết nối và thử lại."
+    "updateFailed": "Không thể cập nhật. Hãy kiểm tra kết nối và thử lại.",
+    "shareApp": "Chia sẻ ứng dụng này"
   },
   "th": {
     "name": "ไทย",
@@ -647,7 +664,8 @@ const messages = {
     "checking": "กำลังตรวจสอบ…",
     "latest": "คุณใช้เวอร์ชันล่าสุดแล้ว",
     "updated": "เวอร์ชันใหม่จะมีผลเมื่อเปิดแอปครั้งถัดไป",
-    "updateFailed": "อัปเดตไม่สำเร็จ โปรดตรวจสอบการเชื่อมต่อแล้วลองอีกครั้ง"
+    "updateFailed": "อัปเดตไม่สำเร็จ โปรดตรวจสอบการเชื่อมต่อแล้วลองอีกครั้ง",
+    "shareApp": "แชร์แอปนี้"
   }
 };
 
@@ -682,7 +700,8 @@ const gameMessages = {
     "ruleClear": "Fill complete rows to clear them and chain combos; clear the entire board for +1200 All Clear bonus.",
     "ruleHold": "Press C or tap Hold to swap pieces; switch between Arcade, Zen (no timer), and Daily seed modes.",
     "targetBeaten": "Target beaten!",
-    "targetMissed": "Below target — try again"
+    "targetMissed": "Below target — try again",
+    "shareApp": "Share this app"
   },
   "zh-TW": {
     "appTitle": "極簡落塊",
@@ -714,7 +733,8 @@ const gameMessages = {
     "ruleClear": "填滿整橫列即可消除並累積連消倍率；全盤清空額外獲得 +1200 清屏加分。",
     "ruleHold": "按 C 或點暫存鈕可互換保留方塊；支援街機、休閒（無計時）與每日種子模式。",
     "targetBeaten": "成功超越挑戰目標！",
-    "targetMissed": "未達挑戰目標，再試一次"
+    "targetMissed": "未達挑戰目標，再試一次",
+    "shareApp": "分享這個 App"
   },
   "zh-CN": {
     "appTitle": "极简落块",
@@ -746,7 +766,8 @@ const gameMessages = {
     "ruleClear": "填满整行即可消除并累积连消加分；全盘清空额外获得 +1200 奖励。",
     "ruleHold": "按 C 或点暂存键可交换方块；支持街机、休闲（无倒计时）与每日种子模式。",
     "targetBeaten": "已超越挑战目标！",
-    "targetMissed": "未达挑战目标，再试一次"
+    "targetMissed": "未达挑战目标，再试一次",
+    "shareApp": "分享这个 App"
   },
   "ja": {
     "appTitle": "モノドロップ",
@@ -778,7 +799,8 @@ const gameMessages = {
     "ruleClear": "横1列を揃えて消去。全消しで +1200 ボーナス。",
     "ruleHold": "Cキーでホールド交換。アーケード・禅（無制限）・デイリー対応。",
     "targetBeaten": "目標達成！",
-    "targetMissed": "目標未達 — もう一度挑戦"
+    "targetMissed": "目標未達 — もう一度挑戦",
+    "shareApp": "このアプリを共有"
   },
   "ko": {
     "appTitle": "모노 드롭",
@@ -810,7 +832,8 @@ const gameMessages = {
     "ruleClear": "가로줄을 채워 제거하고 콤보를 쌓으세요. 올클리어 시 +1200 보너스.",
     "ruleHold": "C 키로 블록을 보관하고 아케이드/여유/데일리 모드를 선택하세요.",
     "targetBeaten": "목표 달성!",
-    "targetMissed": "목표 미달 — 다시 도전하세요"
+    "targetMissed": "목표 미달 — 다시 도전하세요",
+    "shareApp": "이 앱 공유하기"
   },
   "es": {
     "appTitle": "Mono Drop",
@@ -842,7 +865,8 @@ const gameMessages = {
     "ruleClear": "Completa filas para limpiarlas y encadenar combos; tablero vacío da +1200.",
     "ruleHold": "Pulsa C para guardar piezas; elige Arcade, Zen sin reloj o Diario.",
     "targetBeaten": "¡Objetivo superado!",
-    "targetMissed": "Por debajo del objetivo — inténtalo de nuevo"
+    "targetMissed": "Por debajo del objetivo — inténtalo de nuevo",
+    "shareApp": "Compartir esta app"
   },
   "pt": {
     "appTitle": "Mono Drop",
@@ -874,7 +898,8 @@ const gameMessages = {
     "ruleClear": "Complete linhas para limpar e pontuar; limpar tudo rende +1200.",
     "ruleHold": "Use C para reservar peças; alterne entre Arcade, Zen e Diário.",
     "targetBeaten": "Meta superada!",
-    "targetMissed": "Abaixo da meta — tente novamente"
+    "targetMissed": "Abaixo da meta — tente novamente",
+    "shareApp": "Compartilhar este app"
   },
   "fr": {
     "appTitle": "Mono Drop",
@@ -906,7 +931,8 @@ const gameMessages = {
     "ruleClear": "Remplissez des lignes complètes pour marquer ; grille vide = +1200.",
     "ruleHold": "Appuyez sur C pour échanger la pièce ; modes Arcade, Zen et Quotidien.",
     "targetBeaten": "Objectif battu !",
-    "targetMissed": "Sous l’objectif — réessayez"
+    "targetMissed": "Sous l’objectif — réessayez",
+    "shareApp": "Partager cette app"
   },
   "de": {
     "appTitle": "Mono Drop",
@@ -938,7 +964,8 @@ const gameMessages = {
     "ruleClear": "Volle Reihen räumen und Kombos sammeln; komplett leer gibt +1200.",
     "ruleHold": "Mit C Steine tauschen; wähle Arcade, Zen ohne Zeitdruck oder Täglich.",
     "targetBeaten": "Ziel geschlagen!",
-    "targetMissed": "Unter dem Ziel — nochmal versuchen"
+    "targetMissed": "Unter dem Ziel — nochmal versuchen",
+    "shareApp": "Diese App teilen"
   },
   "it": {
     "appTitle": "Mono Drop",
@@ -970,7 +997,8 @@ const gameMessages = {
     "ruleClear": "Completa righe intere per eliminarle; svuotare la griglia vale +1200.",
     "ruleHold": "Premi C per mettere da parte un pezzo; modalità Arcade, Zen e Giornaliero.",
     "targetBeaten": "Obiettivo superato!",
-    "targetMissed": "Sotto l’obiettivo — riprova"
+    "targetMissed": "Sotto l’obiettivo — riprova",
+    "shareApp": "Condividi questa app"
   },
   "ru": {
     "appTitle": "Mono Drop",
@@ -1002,7 +1030,8 @@ const gameMessages = {
     "ruleClear": "Заполняйте ряды для очистки; полная очистка поля даёт +1200.",
     "ruleHold": "Клавиша C меняет фигуру в запасе; доступны Аркада, Дзен и День.",
     "targetBeaten": "Цель побита!",
-    "targetMissed": "Ниже цели — попробуйте ещё"
+    "targetMissed": "Ниже цели — попробуйте ещё",
+    "shareApp": "Поделиться приложением"
   },
   "tr": {
     "appTitle": "Mono Drop",
@@ -1034,7 +1063,8 @@ const gameMessages = {
     "ruleClear": "Tam satırları doldurup temizle; tüm tahtayı boşaltmak +1200 verir.",
     "ruleHold": "Parça saklamak için C tuşuna bas; Arcade, Zen ve Günlük modları dene.",
     "targetBeaten": "Hedef geçildi!",
-    "targetMissed": "Hedefin altında — tekrar dene"
+    "targetMissed": "Hedefin altında — tekrar dene",
+    "shareApp": "Bu uygulamayı paylaş"
   },
   "ar": {
     "appTitle": "Mono Drop",
@@ -1066,7 +1096,8 @@ const gameMessages = {
     "ruleClear": "املأ الصفوف الكاملة لإزالتها؛ مسح اللوحة بالكامل يمنح +1200.",
     "ruleHold": "اضغط C لحفظ القطعة وتبديلها؛ جرب الأركيد والهادئ واليومي.",
     "targetBeaten": "تم تجاوز الهدف!",
-    "targetMissed": "أقل من الهدف — حاول مجددًا"
+    "targetMissed": "أقل من الهدف — حاول مجددًا",
+    "shareApp": "شارك هذا التطبيق"
   },
   "hi": {
     "appTitle": "Mono Drop",
@@ -1098,7 +1129,8 @@ const gameMessages = {
     "ruleClear": "पूरी पंक्ति भरकर साफ़ करें; पूरा बोर्ड खाली करने पर +1200 बोनस।",
     "ruleHold": "टुकड़ा बदलने के लिए C दबाएं; आर्केड, ज़ेन और दैनिक मोड चुनें।",
     "targetBeaten": "लक्ष्य पार हुआ!",
-    "targetMissed": "लक्ष्य से कम — फिर प्रयास करें"
+    "targetMissed": "लक्ष्य से कम — फिर प्रयास करें",
+    "shareApp": "यह ऐप शेयर करें"
   },
   "bn": {
     "appTitle": "Mono Drop",
@@ -1130,7 +1162,8 @@ const gameMessages = {
     "ruleClear": "সম্পূর্ণ সারি পূরণ করে মুছুন; পুরো বোর্ড সাফ করলে +1200 বোনাস।",
     "ruleHold": "টুকরো বদলাতে C চাপুন; আর্কেড, জেন ও দৈনিক মোডে খেলুন।",
     "targetBeaten": "লক্ষ্য অতিক্রম!",
-    "targetMissed": "লক্ষ্যের নিচে — আবার চেষ্টা করুন"
+    "targetMissed": "লক্ষ্যের নিচে — আবার চেষ্টা করুন",
+    "shareApp": "এই অ্যাপটি শেয়ার করুন"
   },
   "id": {
     "appTitle": "Mono Drop",
@@ -1162,7 +1195,8 @@ const gameMessages = {
     "ruleClear": "Isi baris penuh untuk menghapus; bersihkan seluruh papan untuk +1200.",
     "ruleHold": "Tekan C untuk menukar blok simpanan; pilih Arkade, Zen, atau Harian.",
     "targetBeaten": "Target terlampaui!",
-    "targetMissed": "Belum mencapai target — coba lagi"
+    "targetMissed": "Belum mencapai target — coba lagi",
+    "shareApp": "Bagikan aplikasi ini"
   },
   "vi": {
     "appTitle": "Mono Drop",
@@ -1194,7 +1228,8 @@ const gameMessages = {
     "ruleClear": "Lấp đầy hàng ngang để xóa; dọn sạch cả bảng nhận +1200 điểm.",
     "ruleHold": "Nhấn C để cất khối dự phòng; chọn Arcade, Thư giãn hoặc Hằng ngày.",
     "targetBeaten": "Đã vượt mục tiêu!",
-    "targetMissed": "Chưa đạt mục tiêu — thử lại"
+    "targetMissed": "Chưa đạt mục tiêu — thử lại",
+    "shareApp": "Chia sẻ ứng dụng này"
   },
   "th": {
     "appTitle": "Mono Drop",
@@ -1226,7 +1261,8 @@ const gameMessages = {
     "ruleClear": "เติมเต็มแถวแนวนอนเพื่อลบ ล้างทั้งกระดานรับโบนัส +1200",
     "ruleHold": "กด C เพื่อสลับบล็อกที่พักไว้ เลือกเล่นอาร์เคด เซน หรือรายวัน",
     "targetBeaten": "ทำลายเป้าหมายแล้ว!",
-    "targetMissed": "ยังไม่ถึงเป้าหมาย — ลองอีกครั้ง"
+    "targetMissed": "ยังไม่ถึงเป้าหมาย — ลองอีกครั้ง",
+    "shareApp": "แชร์แอปนี้"
   }
 };
 
